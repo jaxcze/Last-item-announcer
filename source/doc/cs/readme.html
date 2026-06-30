@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <title>Oznamovač konce seznamu</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 52em; margin: 1.5em auto; padding: 0 1em; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: .3em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: .2em; margin-top: 2em; }
+    h3 { margin-top: 1.5em; }
+    table { border-collapse: collapse; width: 100%; margin: .75em 0 1em; }
+    th, td { border: 1px solid #bbb; padding: .45em .75em; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; font-weight: bold; }
+    code { background: #f4f4f4; padding: .1em .35em; border-radius: 3px; font-size: .95em; }
+    .note { border-left: 4px solid #0066cc; padding: .5em .75em; background: #f0f5ff; margin: 1em 0; }
+    ul li, ol li { margin-bottom: .25em; }
+  </style>
+</head>
+<body>
+
+<h1>Oznamovač konce seznamu</h1>
+<p><strong>Verze 1.1.1</strong> &mdash; Doplněk pro NVDA &mdash; Autor: Jan Balák &mdash; Licence: GPL v2</p>
+
+<h2>Popis</h2>
+<p>Oznamovač konce seznamu rozšiřuje navigaci v HTML seznamech (<code>ul</code>, <code>ol</code>) o informace, které NVDA standardně neoznamuje:</p>
+<ul>
+  <li><strong>Upozornění na poslední položku</strong> &mdash; oznamuje (řečí nebo pípnutím) dosažení poslední položky seznamu.</li>
+  <li><strong>Počítání pozice</strong> &mdash; zobrazuje aktuální pozici v seznamu, například &bdquo;položka 3 ze 7&ldquo;.</li>
+  <li><strong>Úroveň vnoření</strong> &mdash; oznamuje hloubku vnoření při vstupu do vnořeného seznamu.</li>
+  <li><strong>Skok na první/poslední</strong> &mdash; klávesové zkratky pro přesun na začátek nebo konec aktuálního seznamu.</li>
+</ul>
+<p>Doplněk funguje v <strong>prohlížecím režimu</strong> (webové stránky) i ve <strong>fokusovém režimu</strong> (ovládací prvky aplikací).</p>
+
+<h2>Instalace</h2>
+<ol>
+  <li>Stáhni soubor doplňku: <code>last-item-announcer-1_1_0.nvda-addon</code></li>
+  <li>Otevři ho v NVDA: dvakrát klikni nebo stiskni Enter v Průzkumníku.</li>
+  <li>Potvrď instalaci v zobrazeném dialogu.</li>
+  <li>Restartuj NVDA po výzvě.</li>
+</ol>
+<p>Po instalaci je doplněk automaticky zapnutý.</p>
+
+<h2>Nastavení</h2>
+<p>Otevři: <strong>NVDA menu &rarr; Předvolby &rarr; Nastavení &rarr; Oznamovač konce seznamu</strong></p>
+
+<h3>Obecné</h3>
+<table>
+  <tr><th>Nastavení</th><th>Popis</th></tr>
+  <tr><td>Zapnout Oznamovač konce seznamu</td><td>Hlavní přepínač celého doplňku.</td></tr>
+  <tr><td>Automaticky oznamovat poslední položku</td><td>Pokud je vypnuto, automatické oznámení se potlačí; klávesové zkratky stále fungují.</td></tr>
+  <tr><td>Oznamovat v aplikacích (fokusový režim)</td><td>Zapíná oznámení v aplikačních listboxech a jiných seznamech.</td></tr>
+  <tr><td>Oznamovat na webu (prohlížecí režim)</td><td>Zapíná oznámení na webových stránkách.</td></tr>
+</table>
+
+<h3>Oznámení poslední položky</h3>
+<table>
+  <tr><th>Nastavení</th><th>Popis</th></tr>
+  <tr><td>Režim oznámení</td>
+      <td><em>Pouze řeč</em> &mdash; vysloví frázi;<br>
+          <em>Pouze pípnutí</em> &mdash; přehraje tón;<br>
+          <em>Řeč i pípnutí</em> &mdash; obojí.</td></tr>
+  <tr><td>Formát oznámení</td>
+      <td><em>Poslední položka</em> &mdash; řekne &bdquo;Poslední položka seznamu&ldquo;;<br>
+          <em>Položka X z Y</em> &mdash; např. &bdquo;položka 5 z 5&ldquo;;<br>
+          <em>X/Y</em> &mdash; např. &bdquo;5/5&ldquo;;<br>
+          <em>X. z Y</em> &mdash; např. &bdquo;5. z 5&ldquo;;<br>
+          <em>Vlastní</em> &mdash; tvá vlastní fráze (viz níže).</td></tr>
+  <tr><td>Vlastní fráze</td>
+      <td>Dostupné při výběru <em>Vlastní</em>.<br>
+          Zástupné proměnné: <code>%a</code> nebo <code>{index}</code> = číslo aktuální položky; <code>%s</code> nebo <code>{total}</code> = celkový počet.<br>
+          Příklad: <code>%a z %s</code> &rarr; &bdquo;5 z 5&ldquo;.</td></tr>
+  <tr><td>Kdy oznámit poslední položku</td>
+      <td><em>Na začátku</em> &mdash; oznámení zazní před textem položky;<br>
+          <em>Na konci</em> &mdash; po textu položky.</td></tr>
+  <tr><td>Frekvence pípnutí (Hz)</td><td>Frekvence tónu, 200&ndash;4000 Hz. Výchozí: 880 Hz.</td></tr>
+  <tr><td>Délka pípnutí (ms)</td><td>Délka tónu, 20&ndash;1000 ms. Výchozí: 80 ms.</td></tr>
+  <tr><td>Testovací pípnutí</td><td>Přehraje ukázkový tón s aktuálním nastavením frekvence a délky.</td></tr>
+</table>
+
+<h3>Počítání pozice položky</h3>
+<p>Zobrazuje pozici při každém přechodu na položku, nejen u poslední.</p>
+<table>
+  <tr><th>Nastavení</th><th>Popis</th></tr>
+  <tr><td>Počítat pozici v</td>
+      <td><em>Vypnuto</em>;<br>
+          <em>Pouze neuspořádané seznamy (ul)</em>;<br>
+          <em>Pouze uspořádané seznamy (ol)</em>;<br>
+          <em>Oba typy seznamů</em>.</td></tr>
+  <tr><td>Kdy oznámit počet</td><td>Před nebo za textem položky.</td></tr>
+</table>
+
+<h3>Úroveň vnoření</h3>
+<p>Oznamuje hloubku vnoření při vstupu do vnořeného seznamu.</p>
+<table>
+  <tr><th>Nastavení</th><th>Popis</th></tr>
+  <tr><td>Oznamovat úroveň vnoření</td>
+      <td><em>Vypnuto</em>;<br>
+          <em>Všechny vnořené úrovně (nad 1)</em> &mdash; oznamuje pro jakýkoli vnořený seznam;<br>
+          <em>Od zvolené úrovně</em> &mdash; pouze od zadané hloubky.</td></tr>
+  <tr><td>Oznamovat od úrovně</td><td>Minimální hloubka pro oznámení (1&ndash;20). Aktivní pouze při výběru <em>Od zvolené úrovně</em>.</td></tr>
+  <tr><td>Kdy oznámit úroveň</td><td>Před nebo za textem položky.</td></tr>
+</table>
+
+<h2>Klávesové zkratky</h2>
+<p>Doplněk nepřiřazuje výchozí zkratky, aby se předešlo konfliktům. Zkratky přiřadíš v:</p>
+<p><strong>NVDA menu &rarr; Předvolby &rarr; Klávesové zkratky &rarr; Oznamovač konce seznamu</strong></p>
+<table>
+  <tr><th>Příkaz</th><th>Popis</th></tr>
+  <tr><td>Oznámit pozici a přečíst položku</td>
+      <td>Vysloví pozici ve zvoleném formátu a přečte celý obsah položky. Je-li to relevantní, doplní i označení &bdquo;poslední položka&ldquo; a úroveň vnoření &mdash; obojí samostatně podle vlastního nastavení polohy (&bdquo;Kdy oznámit poslední položku&ldquo; / &bdquo;Kdy oznámit úroveň&ldquo;): při volbě &bdquo;Na začátku&ldquo; se ozve před čtením obsahu, při volbě &bdquo;Na konci&ldquo; až po přečtení celé položky.</td></tr>
+  <tr><td>Oznámit pouze číslo pozice</td>
+      <td>Vysloví úroveň vnoření (je-li nastaveno oznamování úrovně a dosažen práh) a číslo pozice (např. &bdquo;3 ze 7&ldquo;) v pořadí podle nastavení &bdquo;Kdy oznámit úroveň&ldquo; (před nebo za pozicí). Obsah položky se nečte.</td></tr>
+  <tr><td>Přejít na první položku aktuálního seznamu</td>
+      <td>Přesunut fokus na první položku seznamu, ve kterém se nacházíš.</td></tr>
+  <tr><td>Přejít na poslední položku aktuálního seznamu</td>
+      <td>Přesune fokus na poslední položku.</td></tr>
+  <tr><td>Zapnout nebo vypnout Oznamovač konce seznamu</td>
+      <td>Rychle přepíná celý doplněk. NVDA změnu slovně potvrdí.</td></tr>
+  <tr><td>Zapnout nebo vypnout počítání pozice</td>
+      <td>Přepíná počítání pozice mezi <em>Oba typy seznamů</em> a <em>Vypnuto</em>.</td></tr>
+  <tr><td>Oznámit úroveň vnoření aktuálního seznamu</td>
+      <td>Řekne hloubku vnoření seznamu na aktuální pozici kurzoru.</td></tr>
+  <tr><td>Zapnout nebo vypnout oznamování úrovně vnoření</td>
+      <td>Přepíná oznamování úrovně mezi <em>Všechny vnořené úrovně</em> a <em>Vypnuto</em>.</td></tr>
+</table>
+
+<div class="note">
+<p><strong>Příklad:</strong> Pokud máš v nastavení <em>Oznamovat úroveň vnoření</em> nastaveno na &bdquo;Od zvolené úrovně&ldquo; s prahem 3, pak na 1. a 2. úrovni zkratky &bdquo;Oznámit pozici a přečíst položku&ldquo; / &bdquo;Oznámit pouze číslo pozice&ldquo; ohlásí jen pozici (např. &bdquo;položka 1 z 2&ldquo;) jako dosud. Od 3. úrovně výše se doplní i úroveň, např. &bdquo;Úroveň 3, položka 1 z 2&ldquo;. Umístění úrovně (před pozicí, nebo až po přečtení obsahu položky) řídí nastavení &bdquo;Kdy oznámit úroveň&ldquo; &mdash; při volbě &bdquo;Na konci&ldquo; se u zkratky &bdquo;Oznámit pozici a přečíst položku&ldquo; úroveň ozve teprve po dočtení celé položky. Pokud je oznamování úrovně v nastavení vypnuté, úroveň se nepřipojí nikdy.</p>
+</div>
+
+<h2>Přehled změn</h2>
+
+<h3>Verze 1.1.1</h3>
+<ul>
+  <li>Zkratky &bdquo;Oznámit pozici a přečíst položku&ldquo; a &bdquo;Oznámit pouze číslo pozice&ldquo; nyní doplní i úroveň vnoření &mdash; pokud je v nastavení zapnuté oznamování úrovně a aktuální úroveň dosahuje nastaveného prahu. Na nižších úrovních (pod prahem) se chovají jako dříve.</li>
+  <li>Umístění úrovně u těchto dvou zkratek (před pozicí / po přečtení obsahu položky) nyní správně respektuje nastavení &bdquo;Kdy oznámit úroveň&ldquo;. Dříve se úroveň vždy ozvala na začátku bez ohledu na toto nastavení.</li>
+  <li>Označení &bdquo;poslední položka&ldquo; u zkratky &bdquo;Oznámit pozici a přečíst položku&ldquo; nyní respektuje nastavení &bdquo;Kdy oznámit poslední položku&ldquo; &mdash; při volbě &bdquo;Na konci&ldquo; se ozve až po přečtení celého obsahu položky. Dříve se vždy ozvalo na začátku, bez ohledu na toto nastavení.</li>
+</ul>
+
+<h3>Verze 1.1.0</h3>
+<ul>
+  <li>Přidáno počítání pozice (&bdquo;položka N z M&ldquo;) pro každou položku, nejen poslední.</li>
+  <li>Přidáno oznamování úrovně vnoření s konfigurovatelným prahem.</li>
+  <li>Nové formáty oznámení: <em>X/Y</em>, <em>X. z Y</em> a <em>Vlastní</em> s proměnnými <code>%a</code>/<code>%s</code>/<code>{index}</code>/<code>{total}</code>.</li>
+  <li>Každý typ oznámení (poslední položka, počet, úroveň) lze nezávisle umístit před nebo za text položky.</li>
+  <li>Nové klávesové příkazy: skok na první/poslední, jen číslo pozice, přepnout počítání, oznámit úroveň, přepnout úroveň.</li>
+  <li>Oddělené přepínače pro prohlížecí a fokusový režim.</li>
+  <li>Vylepšená deduplikace: každé oznámení zazní jen jednou za položku.</li>
+</ul>
+
+<h3>Verze 1.0.0</h3>
+<ul>
+  <li>První vydání.</li>
+  <li>Automatické oznámení poslední položky v HTML seznamech (ul/ol) řečí a/nebo pípnutím.</li>
+  <li>Konfigurovatelná frekvence a délka pípnutí s testovacím tlačítkem.</li>
+  <li>Klávesová zkratka pro oznámení aktuální pozice.</li>
+  <li>Klávesová zkratka pro zapnutí/vypnutí doplňku.</li>
+</ul>
+
+<h2>Kompatibilita</h2>
+<p>Minimální verze NVDA: <strong>2025.3.0</strong><br>
+Testováno s NVDA: <strong>2026.1.1</strong></p>
+
+<h2>Licence</h2>
+<p>Oznamovač konce seznamu je šířen pod
+<a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GNU General Public License, verze 2</a>.</p>
+
+<h2>Zdrojový kód a zpětná vazba</h2>
+<p>GitHub: <a href="https://github.com/jaxcze/Last-item-announcer">https://github.com/jaxcze/Last-item-announcer</a><br>
+Web doplňku: <a href="https://nvda-addons.janbalak.name/en">https://nvda-addons.janbalak.name/en</a><br>
+E-mail: <a href="mailto:honza.balak@gmail.com">honza.balak@gmail.com</a></p>
+
+</body>
+</html>

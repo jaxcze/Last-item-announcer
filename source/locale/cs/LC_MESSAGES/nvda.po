@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "&Automatically announce the last item"
+msgstr "&Automaticky oznamovat poslední položku"
+
+msgid "&Custom phrase:"
+msgstr "&Vlastní fráze:"
+
+msgid "&Enable Last Item Announcer"
+msgstr "&Aktivovat ohlašování poslední položky"
+
+msgid "&Test beep"
+msgstr "&Test pípnutí"
+
+msgid "All nested levels (above 1)"
+msgstr "Všechny vnořené úrovně (nad 1)"
+
+msgid "Announce from le&vel:"
+msgstr "Oznamovat od &úrovně:"
+
+msgid "Announce in &applications (focus mode)"
+msgstr "Oznamovat v &aplikacích (režim fokusu)"
+
+msgid "Announce nesting &level:"
+msgstr "Oznamovat úroveň &vnoření:"
+
+msgid "Announce on the &web (browse mode)"
+msgstr "Oznamovat na &webu (prohlížecí režim)"
+
+msgid ""
+"Announce only the current item's position number in the chosen format, "
+"together with the nesting level if level announcement is configured "
+"(placed before or after the position according to the level "
+"announcement position setting), without reading the item content"
+msgstr ""
+"Oznámit jen pořadové číslo aktuální položky ve zvoleném formátu, spolu "
+"s úrovní vnoření, je-li nastaveno oznamování úrovně (umístěnou před "
+"nebo za pořadím podle nastavení polohy oznámení úrovně), bez čtení "
+"obsahu položky"
+
+msgid ""
+"Announce the current item's position and read the whole item: the "
+"position in the chosen format, then the entire item content; if "
+"applicable, the \"last item\" indication and the nesting level (when "
+"level announcement is configured) are each placed before or after "
+"according to their own announcement position settings"
+msgstr ""
+"Oznámit pořadí aktuální položky a přečíst celou položku: pořadí ve "
+"zvoleném formátu, poté celý obsah položky; je-li to relevantní, "
+"označení „poslední položka“ a úroveň vnoření (je-li nastaveno "
+"oznamování úrovně) se každé umístí před nebo za podle vlastního "
+"nastavení polohy oznámení"
+
+msgid "Announce the nesting level of the current list"
+msgstr "Oznámit úroveň vnoření aktuálního seznamu"
+
+msgid "At the end (after the item)"
+msgstr "Na konci (po položce)"
+
+msgid "At the start (before the item)"
+msgstr "Na začátku (před položkou)"
+
+msgid "Beep &duration (ms):"
+msgstr "&Délka pípnutí (ms):"
+
+msgid "Beep &frequency (Hz):"
+msgstr "&Frekvence pípnutí (Hz):"
+
+msgid "Beep only"
+msgstr "Pouze pípnutí"
+
+msgid "Both list types"
+msgstr "Oba typy seznamů"
+
+msgid "Count item &position in:"
+msgstr "Počítat &pořadí položek v:"
+
+msgid "Custom"
+msgstr "Vlastní"
+
+msgid "From a chosen level"
+msgstr "Od zvolené úrovně"
+
+msgid "Item position counting disabled"
+msgstr "Počítání pořadí položek vypnuto"
+
+msgid "Item position counting enabled"
+msgstr "Počítání pořadí položek zapnuto"
+
+msgid "Last Item Announcer"
+msgstr "Ohlašování poslední položky"
+
+msgid "Last Item Announcer disabled"
+msgstr "Ohlašování poslední položky vypnuto"
+
+msgid "Last Item Announcer enabled"
+msgstr "Ohlašování poslední položky zapnuto"
+
+msgid "Last Item Announcer is disabled"
+msgstr "Ohlašování poslední položky je vypnuté"
+
+msgid "Last item"
+msgstr "Poslední položka"
+
+msgid "Last item announcement &format:"
+msgstr "&Formát oznámení poslední položky:"
+
+msgid "Last item announcement &mode:"
+msgstr "Re&žim oznamování poslední položky:"
+
+msgid "Last list item"
+msgstr "Poslední položka seznamu"
+
+msgid "Level {level}"
+msgstr "Úroveň {level}"
+
+msgid "List nesting level is not available"
+msgstr "Úroveň vnoření seznamu není dostupná"
+
+msgid "Move to the first item of the current list"
+msgstr "Přejít na první položku aktuálního seznamu"
+
+msgid "Move to the last item of the current list"
+msgstr "Přejít na poslední položku aktuálního seznamu"
+
+msgid "Nesting level announcement disabled"
+msgstr "Oznamování úrovně vnoření vypnuto"
+
+msgid "Nesting level announcement enabled"
+msgstr "Oznamování úrovně vnoření zapnuto"
+
+msgid "Not in a list"
+msgstr "Nejste v seznamu"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Only ordered lists (ol)"
+msgstr "Pouze číslované seznamy (ol)"
+
+msgid "Only unordered lists (ul)"
+msgstr "Pouze nečíslované seznamy (ul)"
+
+msgid ""
+"Placeholders: %a or {index} = current item number, %s or {total} = total "
+"number of items. Example: %a/%s or {index} of {total}"
+msgstr ""
+"Zástupné proměnné: %a nebo {index} = číslo aktuální položky, %s nebo {total} "
+"= celkový počet položek. Příklad: %a/%s nebo {index} z {total}"
+
+msgid "Speech and beep"
+msgstr "Řeč i pípnutí"
+
+msgid "Speech only"
+msgstr "Pouze řeč"
+
+msgid "Toggle Last Item Announcer on or off"
+msgstr "Zapnout nebo vypnout ohlašování poslední položky"
+
+msgid "Toggle counting item position on or off"
+msgstr "Zapnout nebo vypnout počítání pořadí položek"
+
+msgid "Toggle nesting level announcement on or off"
+msgstr "Zapnout nebo vypnout oznamování úrovně vnoření"
+
+msgid "When to announce the &count:"
+msgstr "Kdy oznámit &pořadí:"
+
+msgid "When to announce the &last item:"
+msgstr "Kdy oznámit poslední &položku:"
+
+msgid "When to announce the le&vel:"
+msgstr "Kdy oznámit úro&veň:"
+
+msgid "X. of Y"
+msgstr "X. z Y"
+
+msgid "X/Y"
+msgstr "X/Y"
+
+msgid "item X of Y"
+msgstr "položka X z Y"
+
+msgid "item {index} of {total}"
+msgstr "položka {index} z {total}"
+
+msgid "last item"
+msgstr "poslední položka"
+
+msgid "{index}. of {total}"
+msgstr "{index}. z {total}"
+
+msgid "{index}/{total}"
+msgstr "{index}/{total}"

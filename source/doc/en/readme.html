@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Last Item Announcer</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 52em; margin: 1.5em auto; padding: 0 1em; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: .3em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: .2em; margin-top: 2em; }
+    h3 { margin-top: 1.5em; }
+    table { border-collapse: collapse; width: 100%; margin: .75em 0 1em; }
+    th, td { border: 1px solid #bbb; padding: .45em .75em; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; font-weight: bold; }
+    code { background: #f4f4f4; padding: .1em .35em; border-radius: 3px; font-size: .95em; }
+    .note { border-left: 4px solid #0066cc; padding: .5em .75em; background: #f0f5ff; margin: 1em 0; }
+    ul li, ol li { margin-bottom: .25em; }
+  </style>
+</head>
+<body>
+
+<h1>Last Item Announcer</h1>
+<p><strong>Version 1.1.1</strong> &mdash; NVDA Add-on &mdash; Author: Jan Balák &mdash; License: GPL v2</p>
+
+<h2>Description</h2>
+<p>Last Item Announcer enhances navigation in HTML lists (<code>ul</code>, <code>ol</code>) by providing information NVDA does not announce by default:</p>
+<ul>
+  <li><strong>Last item alert</strong> &mdash; announces (via speech and/or a configurable beep) when you reach the last item in a list.</li>
+  <li><strong>Position counting</strong> &mdash; shows your current position, for example &ldquo;item 3 of 7&rdquo;, as you move through any item.</li>
+  <li><strong>Nesting level</strong> &mdash; announces the depth of nested lists when the level changes.</li>
+  <li><strong>Jump shortcuts</strong> &mdash; keyboard commands to move directly to the first or last item of the current list.</li>
+</ul>
+<p>The add-on works in both <strong>browse mode</strong> (web pages in Firefox, Chrome, Edge&hellip;) and <strong>focus mode</strong> (application list controls).</p>
+
+<h2>Installation</h2>
+<ol>
+  <li>Download the add-on file: <code>last-item-announcer-1_1_0.nvda-addon</code></li>
+  <li>Open it with NVDA: double-click or press Enter on it in Windows Explorer.</li>
+  <li>Confirm installation in the dialog that appears.</li>
+  <li>Restart NVDA when prompted.</li>
+</ol>
+<p>The add-on is enabled automatically after installation.</p>
+
+<h2>Settings</h2>
+<p>Open: <strong>NVDA menu &rarr; Preferences &rarr; Settings &rarr; Last Item Announcer</strong></p>
+
+<h3>General</h3>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td>Enable Last Item Announcer</td><td>Master on/off switch for the entire add-on.</td></tr>
+  <tr><td>Automatically announce the last item</td><td>When unchecked, automatic announcements are suppressed; keyboard shortcuts still work.</td></tr>
+  <tr><td>Announce in applications (focus mode)</td><td>Enables announcement in application list controls (listboxes, tree views&hellip;).</td></tr>
+  <tr><td>Announce on the web (browse mode)</td><td>Enables announcement on web pages in browse mode.</td></tr>
+</table>
+
+<h3>Last item announcement</h3>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td>Announcement mode</td>
+      <td><em>Speech only</em> &mdash; speaks a phrase;<br>
+          <em>Beep only</em> &mdash; plays a tone;<br>
+          <em>Speech and beep</em> &mdash; both.</td></tr>
+  <tr><td>Announcement format</td>
+      <td>How the last item is announced:<br>
+          <em>Last item</em> &mdash; says &ldquo;Last list item&rdquo;;<br>
+          <em>item X of Y</em> &mdash; e.g. &ldquo;item 5 of 5&rdquo;;<br>
+          <em>X/Y</em> &mdash; e.g. &ldquo;5/5&rdquo;;<br>
+          <em>X. of Y</em> &mdash; e.g. &ldquo;5. of 5&rdquo;;<br>
+          <em>Custom</em> &mdash; your own phrase (see below).</td></tr>
+  <tr><td>Custom phrase</td>
+      <td>Available when <em>Custom</em> format is selected.<br>
+          Placeholders: <code>%a</code> or <code>{index}</code> = current item number; <code>%s</code> or <code>{total}</code> = total items.<br>
+          Example: <code>%a of %s</code> &rarr; &ldquo;5 of 5&rdquo;; <code>{index}/{total}</code> &rarr; &ldquo;5/5&rdquo;.</td></tr>
+  <tr><td>When to announce the last item</td>
+      <td><em>At the start</em> &mdash; announcement spoken before the item text;<br>
+          <em>At the end</em> &mdash; after the item text.</td></tr>
+  <tr><td>Beep frequency (Hz)</td><td>Frequency of the beep tone, 200&ndash;4000 Hz. Default: 880 Hz.</td></tr>
+  <tr><td>Beep duration (ms)</td><td>Duration of the beep, 20&ndash;1000 ms. Default: 80 ms.</td></tr>
+  <tr><td>Test beep</td><td>Plays a sample beep with the current frequency and duration settings.</td></tr>
+</table>
+
+<h3>Item position counting</h3>
+<p>Shows your position as you navigate &mdash; for every item, not just the last one.</p>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td>Count item position in</td>
+      <td><em>Off</em>;<br>
+          <em>Only unordered lists (ul)</em>;<br>
+          <em>Only ordered lists (ol)</em>;<br>
+          <em>Both list types</em>.</td></tr>
+  <tr><td>When to announce the count</td><td>Before or after the item text.</td></tr>
+</table>
+
+<h3>Nesting level</h3>
+<p>Announces the nesting depth when entering a nested list.</p>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td>Announce nesting level</td>
+      <td><em>Off</em>;<br>
+          <em>All nested levels (above 1)</em> &mdash; announces for any list nested inside another;<br>
+          <em>From a chosen level</em> &mdash; only from a level you specify.</td></tr>
+  <tr><td>Announce from level</td><td>Minimum depth at which to announce (1&ndash;20). Active only when <em>From a chosen level</em> is selected.</td></tr>
+  <tr><td>When to announce the level</td><td>Before or after the item text.</td></tr>
+</table>
+
+<h2>Keyboard shortcuts</h2>
+<p>The add-on does not assign default keyboard shortcuts to avoid conflicts with other add-ons. You assign them in:</p>
+<p><strong>NVDA menu &rarr; Preferences &rarr; Input Gestures &rarr; Last Item Announcer</strong></p>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td>Announce position and read item</td>
+      <td>Speaks the position in the chosen format and reads the full item content. Where applicable, also adds the &ldquo;last item&rdquo; indication and the nesting level &mdash; each independently, according to its own position setting (&ldquo;When to announce the last item&rdquo; / &ldquo;When to announce the level&rdquo;): with &ldquo;At the start&rdquo; selected it is spoken before the content is read, with &ldquo;At the end&rdquo; selected it is spoken only after the whole item has been read.</td></tr>
+  <tr><td>Announce only position number</td>
+      <td>Speaks the nesting level (if level announcement is configured and the threshold is reached) and the position number (e.g. &ldquo;3 of 7&rdquo;), ordered according to the &ldquo;When to announce the level&rdquo; setting (before or after the position). The item content is not read.</td></tr>
+  <tr><td>Move to the first item of the current list</td>
+      <td>Jumps focus to the first item in the list you are currently navigating.</td></tr>
+  <tr><td>Move to the last item of the current list</td>
+      <td>Jumps focus to the last item in the list you are currently navigating.</td></tr>
+  <tr><td>Toggle Last Item Announcer on or off</td>
+      <td>Quickly enables or disables the entire add-on. NVDA confirms the change verbally.</td></tr>
+  <tr><td>Toggle counting item position on or off</td>
+      <td>Switches item position counting between <em>Both list types</em> and <em>Off</em>.</td></tr>
+  <tr><td>Announce the nesting level of the current list</td>
+      <td>Reports the nesting depth of the list at the current cursor position.</td></tr>
+  <tr><td>Toggle nesting level announcement on or off</td>
+      <td>Switches nesting level announcement between <em>All nested levels</em> and <em>Off</em>.</td></tr>
+</table>
+
+<div class="note">
+<p><strong>Example:</strong> if <em>Announce nesting level</em> is set to &ldquo;From a chosen level&rdquo; with a threshold of 3, then on levels 1 and 2 the &ldquo;Announce position and read item&rdquo; / &ldquo;Announce only position number&rdquo; commands report only the position (e.g. &ldquo;item 1 of 2&rdquo;) as before. From level 3 upward, the level is added too, e.g. &ldquo;Level 3, item 1 of 2&rdquo;. Where the level is placed (before the position, or after the entire item content has been read) is controlled by the &ldquo;When to announce the level&rdquo; setting &mdash; with &ldquo;At the end&rdquo; selected, the &ldquo;Announce position and read item&rdquo; command speaks the level only after the whole item has been read. If level announcement is turned off, the level is never added.</p>
+</div>
+
+<h2>Changelog</h2>
+
+<h3>Version 1.1.1</h3>
+<ul>
+  <li>The &ldquo;Announce position and read item&rdquo; and &ldquo;Announce only position number&rdquo; commands now also include the nesting level &mdash; when level announcement is enabled in settings and the current level reaches the configured threshold. At lower levels (below the threshold) they behave exactly as before.</li>
+  <li>The placement of the level for these two commands (before the position / after the item content is read) now correctly respects the &ldquo;When to announce the level&rdquo; setting. Previously the level was always spoken first regardless of this setting.</li>
+  <li>The &ldquo;last item&rdquo; indication on the &ldquo;Announce position and read item&rdquo; command now respects the &ldquo;When to announce the last item&rdquo; setting &mdash; with &ldquo;At the end&rdquo; selected, it is spoken only after the entire item content has been read. Previously it was always spoken at the start regardless of this setting.</li>
+</ul>
+
+<h3>Version 1.1.0</h3>
+<ul>
+  <li>Added item position counting (&ldquo;item N of M&rdquo;) for every list item, not just the last one.</li>
+  <li>Added nesting level announcement for nested lists, with configurable threshold.</li>
+  <li>New announcement formats: <em>X/Y</em>, <em>X. of Y</em>, and <em>Custom</em> with <code>%a</code>/<code>%s</code>/<code>{index}</code>/<code>{total}</code> placeholders.</li>
+  <li>Each announcement type (last item, count, level) can be positioned independently before or after item text.</li>
+  <li>New keyboard commands: jump to first/last item, announce only position number, toggle counting, announce nesting level, toggle level announcement.</li>
+  <li>Separate enable/disable switches for browse mode (web) and focus mode (applications).</li>
+  <li>Improved deduplication: each announcement fires only once per item when navigating with arrow keys or quick navigation keys.</li>
+</ul>
+
+<h3>Version 1.0.0</h3>
+<ul>
+  <li>Initial release.</li>
+  <li>Automatic announcement of the last item in HTML lists (ul/ol) with speech and/or beep.</li>
+  <li>Configurable beep frequency and duration with test button.</li>
+  <li>Keyboard shortcut to announce current position.</li>
+  <li>Keyboard shortcut to toggle the add-on on/off.</li>
+</ul>
+
+<h2>Compatibility</h2>
+<p>Minimum NVDA version: <strong>2025.3.0</strong><br>
+Last tested with NVDA: <strong>2026.1.1</strong></p>
+
+<h2>License</h2>
+<p>Last Item Announcer is released under the
+<a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GNU General Public License, version 2</a>.</p>
+
+<h2>Source code &amp; feedback</h2>
+<p>GitHub: <a href="https://github.com/jaxcze/Last-item-announcer">https://github.com/jaxcze/Last-item-announcer</a><br>
+Add-on website: <a href="https://nvda-addons.janbalak.name/en">https://nvda-addons.janbalak.name/en</a><br>
+Email: <a href="mailto:honza.balak@gmail.com">honza.balak@gmail.com</a></p>
+
+</body>
+</html>

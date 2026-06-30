@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "&Automatically announce the last item"
+msgstr "Letztes Element &automatisch ansagen"
+
+msgid "&Custom phrase:"
+msgstr "&Benutzerdefinierte Phrase:"
+
+msgid "&Enable Last Item Announcer"
+msgstr "Ansage des letzten Elements a&ktivieren"
+
+msgid "&Test beep"
+msgstr "&Testton"
+
+msgid "All nested levels (above 1)"
+msgstr "Alle verschachtelten Ebenen (über 1)"
+
+msgid "Announce from le&vel:"
+msgstr "Ansagen ab &Ebene:"
+
+msgid "Announce in &applications (focus mode)"
+msgstr "In &Anwendungen ansagen (Fokusmodus)"
+
+msgid "Announce nesting &level:"
+msgstr "Verschachtelungs&ebene ansagen:"
+
+msgid "Announce on the &web (browse mode)"
+msgstr "Im &Web ansagen (Lesemodus)"
+
+msgid ""
+"Announce only the current item's position number in the chosen format, "
+"together with the nesting level if level announcement is configured "
+"(placed before or after the position according to the level "
+"announcement position setting), without reading the item content"
+msgstr ""
+"Nur die Positionsnummer des aktuellen Elements im gewählten Format "
+"ansagen, zusammen mit der Verschachtelungstiefe, falls die "
+"Tiefenansage aktiviert ist (platziert vor oder nach der Position gemäß "
+"der Einstellung zur Position der Tiefenansage), ohne den Elementinhalt "
+"zu lesen"
+
+msgid ""
+"Announce the current item's position and read the whole item: the "
+"position in the chosen format, then the entire item content; if "
+"applicable, the \"last item\" indication and the nesting level (when "
+"level announcement is configured) are each placed before or after "
+"according to their own announcement position settings"
+msgstr ""
+"Position des aktuellen Elements ansagen und das ganze Element lesen: "
+"die Position im gewählten Format, dann den gesamten Elementinhalt; "
+"falls zutreffend, werden der Hinweis „letztes Element“ und die "
+"Verschachtelungstiefe (falls die Tiefenansage aktiviert ist) jeweils "
+"gemäß ihrer eigenen Einstellung zur Position der Ansage vor oder nach "
+"platziert"
+
+msgid "Announce the nesting level of the current list"
+msgstr "Verschachtelungsebene der aktuellen Liste ansagen"
+
+msgid "At the end (after the item)"
+msgstr "Am Ende (nach dem Element)"
+
+msgid "At the start (before the item)"
+msgstr "Am Anfang (vor dem Element)"
+
+msgid "Beep &duration (ms):"
+msgstr "Ton&dauer (ms):"
+
+msgid "Beep &frequency (Hz):"
+msgstr "Ton&frequenz (Hz):"
+
+msgid "Beep only"
+msgstr "Nur Ton"
+
+msgid "Both list types"
+msgstr "Beide Listentypen"
+
+msgid "Count item &position in:"
+msgstr "Element&position zählen in:"
+
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+msgid "From a chosen level"
+msgstr "Ab einer gewählten Ebene"
+
+msgid "Item position counting disabled"
+msgstr "Zählung der Elementposition deaktiviert"
+
+msgid "Item position counting enabled"
+msgstr "Zählung der Elementposition aktiviert"
+
+msgid "Last Item Announcer"
+msgstr "Ansage des letzten Elements"
+
+msgid "Last Item Announcer disabled"
+msgstr "Ansage des letzten Elements deaktiviert"
+
+msgid "Last Item Announcer enabled"
+msgstr "Ansage des letzten Elements aktiviert"
+
+msgid "Last Item Announcer is disabled"
+msgstr "Ansage des letzten Elements ist deaktiviert"
+
+msgid "Last item"
+msgstr "Letztes Element"
+
+msgid "Last item announcement &format:"
+msgstr "&Format der Ansage des letzten Elements:"
+
+msgid "Last item announcement &mode:"
+msgstr "&Ansagemodus für das letzte Element:"
+
+msgid "Last list item"
+msgstr "Letztes Listenelement"
+
+msgid "Level {level}"
+msgstr "Ebene {level}"
+
+msgid "List nesting level is not available"
+msgstr "Verschachtelungsebene der Liste ist nicht verfügbar"
+
+msgid "Move to the first item of the current list"
+msgstr "Zum ersten Element der aktuellen Liste springen"
+
+msgid "Move to the last item of the current list"
+msgstr "Zum letzten Element der aktuellen Liste springen"
+
+msgid "Nesting level announcement disabled"
+msgstr "Ansage der Verschachtelungsebene deaktiviert"
+
+msgid "Nesting level announcement enabled"
+msgstr "Ansage der Verschachtelungsebene aktiviert"
+
+msgid "Not in a list"
+msgstr "Nicht in einer Liste"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Only ordered lists (ol)"
+msgstr "Nur nummerierte Listen (ol)"
+
+msgid "Only unordered lists (ul)"
+msgstr "Nur unnummerierte Listen (ul)"
+
+msgid ""
+"Placeholders: %a or {index} = current item number, %s or {total} = total "
+"number of items. Example: %a/%s or {index} of {total}"
+msgstr ""
+"Platzhalter: %a oder {index} = aktuelle Elementnummer, %s oder {total} = "
+"Gesamtzahl der Elemente. Beispiel: %a/%s oder {index} von {total}"
+
+msgid "Speech and beep"
+msgstr "Sprache und Ton"
+
+msgid "Speech only"
+msgstr "Nur Sprache"
+
+msgid "Toggle Last Item Announcer on or off"
+msgstr "Ansage des letzten Elements ein- oder ausschalten"
+
+msgid "Toggle counting item position on or off"
+msgstr "Zählung der Elementposition ein- oder ausschalten"
+
+msgid "Toggle nesting level announcement on or off"
+msgstr "Ansage der Verschachtelungsebene ein- oder ausschalten"
+
+msgid "When to announce the &count:"
+msgstr "Wann die &Position ansagen:"
+
+msgid "When to announce the &last item:"
+msgstr "Wann das &letzte Element ansagen:"
+
+msgid "When to announce the le&vel:"
+msgstr "Wann die &Ebene ansagen:"
+
+msgid "X. of Y"
+msgstr "X. von Y"
+
+msgid "X/Y"
+msgstr "X/Y"
+
+msgid "item X of Y"
+msgstr "Element X von Y"
+
+msgid "item {index} of {total}"
+msgstr "Element {index} von {total}"
+
+msgid "last item"
+msgstr "letztes Element"
+
+msgid "{index}. of {total}"
+msgstr "{index}. von {total}"
+
+msgid "{index}/{total}"
+msgstr "{index}/{total}"
