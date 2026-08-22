@@ -129,6 +129,18 @@
 <p><strong>Example:</strong> if <em>Announce nesting level</em> is set to &ldquo;From a chosen level&rdquo; with a threshold of 3, then on levels 1 and 2 the &ldquo;Announce position and read item&rdquo; / &ldquo;Announce only position number&rdquo; commands report only the position (e.g. &ldquo;item 1 of 2&rdquo;) as before. From level 3 upward, the level is added too, e.g. &ldquo;Level 3, item 1 of 2&rdquo;. Where the level is placed (before the position, or after the entire item content has been read) is controlled by the &ldquo;When to announce the level&rdquo; setting &mdash; with &ldquo;At the end&rdquo; selected, the &ldquo;Announce position and read item&rdquo; command speaks the level only after the whole item has been read. If level announcement is turned off, the level is never added.</p>
 </div>
 
+<h2>Troubleshooting</h2>
+
+<h3>The beep sounds quiet or less distinct after a long session</h3>
+<p>If the beep sounds quieter or less crisp after NVDA has been running for a
+long time (several hours), even though nothing in the Windows or NVDA sound
+settings changed (including audio ducking), this is a behaviour of NVDA / the
+Windows audio subsystem during a long-running process, not a bug in this
+add-on. Nothing in the add-on's own code that triggers the beep accumulates
+or changes over the course of a session &mdash; the beep parameters
+(frequency, duration) stay identical throughout. Restarting NVDA
+(<strong>NVDA menu &rarr; Exit NVDA &rarr; Restart</strong>) resolves it.</p>
+
 <h2>Changelog</h2>
 
 <h3>Version 1.1.1</h3>

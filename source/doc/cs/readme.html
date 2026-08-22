@@ -128,6 +128,18 @@
 <p><strong>Příklad:</strong> Pokud máš v nastavení <em>Oznamovat úroveň vnoření</em> nastaveno na &bdquo;Od zvolené úrovně&ldquo; s prahem 3, pak na 1. a 2. úrovni zkratky &bdquo;Oznámit pozici a přečíst položku&ldquo; / &bdquo;Oznámit pouze číslo pozice&ldquo; ohlásí jen pozici (např. &bdquo;položka 1 z 2&ldquo;) jako dosud. Od 3. úrovně výše se doplní i úroveň, např. &bdquo;Úroveň 3, položka 1 z 2&ldquo;. Umístění úrovně (před pozicí, nebo až po přečtení obsahu položky) řídí nastavení &bdquo;Kdy oznámit úroveň&ldquo; &mdash; při volbě &bdquo;Na konci&ldquo; se u zkratky &bdquo;Oznámit pozici a přečíst položku&ldquo; úroveň ozve teprve po dočtení celé položky. Pokud je oznamování úrovně v nastavení vypnuté, úroveň se nepřipojí nikdy.</p>
 </div>
 
+<h2>Řešení potíží</h2>
+
+<h3>Pípnutí zní po delší době slabě nebo méně výrazně</h3>
+<p>Pokud po delší době běhu NVDA (řádově hodiny) pípnutí zní tišeji nebo méně
+zřetelně než na začátku session, i když je ve zvukovém nastavení Windows i NVDA
+(včetně ztlumování ostatního zvuku &bdquo;audio ducking&ldquo;) vše beze změny,
+jde o chování samotného NVDA / zvukového podsystému Windows při dlouhotrvajícím
+běhu procesu, ne o chybu tohoto doplňku. V kódu doplňku, který pípnutí spouští,
+se nic v průběhu session neakumuluje ani nemění &mdash; parametry pípnutí
+(frekvence, délka) zůstávají po celou dobu identické. Pomáhá restart NVDA
+(<strong>NVDA menu &rarr; Ukončit NVDA &rarr; Restartovat</strong>).</p>
+
 <h2>Přehled změn</h2>
 
 <h3>Verze 1.1.1</h3>

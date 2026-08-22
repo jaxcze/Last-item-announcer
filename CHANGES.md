@@ -5,6 +5,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- **I/Shift+I can now read term/definition pairs individually instead of always together**, and L/Shift+L's list-entry announcement matches. New setting (and matching "Toggle whole-pair reading on I/Shift+I" quick-access command): when unchecked (the new default), I/Shift+I move to the next/previous term or definition individually, announcing just that one element ("Term: X", then "definition: Y" on the next press) — the same granularity as plain native list-item navigation — and entering a definition list with L/Shift+L likewise announces only the first/last term (not the whole pair). When checked, both keep the previous whole-pair behaviour. Either way, the beep/"last item" indication still fires on reaching the last term, and plain arrow-key navigation is unaffected.
+- **Detects a still-installed old "List End Announcer" copy** and shows a message on startup asking you to remove it — the add-on's internal name changed (see Changed below), so NVDA treats the renamed version as a separate add-on and installs it alongside the old one instead of replacing it; running both at once causes duplicate announcements and I/Shift+I/L/Shift+L shortcut conflicts. Your settings are migrated automatically, so the old copy is safe to remove once this version is installed.
+
+### Changed
+- **Removed the separate "extra pause before definition" field** — it and the separator field always concatenated into the same spot in the announcement anyway, so it was pure redundancy. The separator field alone now controls the whole gap (e.g. use `, , ` or `... ` there for a longer pause); its help text now also explains that plain spaces don't work as a pause at all (they carry no duration in synthesized speech and get collapsed away regardless of how many you add) — punctuation is required.
+
+### Fixed
+- **`_getObjectText()` could bleed past a `<dt>`'s own boundary into the following `<dd>`'s text** (reproduced live: reading a `<dt>` announced the term followed by a run of dashes and then the entire definition too). Root cause: `<dt>` and `<dd>` share the same generic TEXTFRAME role in Chrome, and asking the object directly for its text via `POSITION_ALL` isn't reliably bounded for that role pair. Fixed by preferring a treeInterceptor-scoped text range (`ti.makeTextInfo(obj)`), which is bounded by the object's actual position in the document, falling back to the old method only if that's unavailable.
+- **I/Shift+I and L/Shift+L stopped working entirely whenever the add-on (or just its definition-list support) was disabled.** The disabled-state fallback called `gesture.send()`, which re-injects the raw key press to the OS/document — but single-letter quick nav keys have no meaning there, so nothing happened. Now the disabled path explicitly invokes NVDA's own native browse-mode "next/previous list item"/"next/previous list" script instead, so turning the feature off correctly restores plain native NVDA behaviour rather than breaking these keys.
+- Added the Czech, Slovak, and German translations for the definition list (`<dl>`) settings section, which had shipped with English-only text in the localized builds.
+- **Turning off "Automatically announce the last item" silently disabled several unrelated settings too** — definition-list term/definition labels, item position counting (ul/ol/dl), and nesting-level announcement all stopped working during plain arrow-key navigation, even though none of them are about the last item specifically (they still worked correctly via the I/L keys). That setting now only gates the last-item speech/beep, as its label says.
+- **Item position counting for ul/ol ignored the "Count format" setting** and always used the "Last item format" setting instead, so changing the count format had no effect (definition lists were unaffected). Position counting now uses the correct, dedicated format setting.
+- **"Move to the last item of the current list" never announced "last item" or beeped for ul/ol lists**, unlike the same command inside a definition list. It now respects the announcement mode and position settings like every other way of reaching the last item.
+- **The "Toggle counting" and "Toggle nesting level" quick-access commands didn't restore your exact settings-panel configuration when switching back on** — e.g. toggling off then back on turned counting on for *all* list types even if only "ul" had been checked, and turned nesting level to "all levels" even if "from a chosen level" had been configured. Both commands now remember and restore the exact prior state.
+
+### Changed
+- **Renamed the add-on's internal identifier from "listEndAnnouncer" to "lastItemAnnouncer"** (module file, add-on ID, and settings storage) to match its actual name, "Last Item Announcer" — the previous internal name was left over from an early working title. Existing settings are migrated automatically on first run. Because NVDA identifies add-ons by this internal name, it treats this as a different add-on from the old "listEndAnnouncer" one and will not replace it automatically — uninstall the old "List End Announcer" copy after installing this version (a startup message will remind you if you forget; see Added above).
+- The "Term/definition labels and pair navigation (I, L keys)" checkbox in settings now has an explanatory description of what it enables and disables.
+
+---
+
 ## [1.1.1] – 2026-06-30
 
 ### Changed

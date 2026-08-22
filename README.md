@@ -1,6 +1,6 @@
 # Last Item Announcer – NVDA Add-on
 
-**Version:** 1.1.1 &nbsp;|&nbsp; **NVDA:** 2025.3.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
+**Version:** 2.0.0 &nbsp;|&nbsp; **NVDA:** 2025.3.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
 
 An NVDA add-on that enhances navigation in HTML lists (`ul`, `ol`) by announcing information NVDA does not provide by default.
 
@@ -30,7 +30,7 @@ No default shortcuts are assigned — assign them in **NVDA menu → Preferences
 
 ## Installation
 
-1. Download `last-item-announcer-1.1.1.nvda-addon` from the [Releases](../../releases) page.
+1. Download `last-item-announcer-2.0.0.nvda-addon` from the [Releases](../../releases) page.
 2. Open it with NVDA (double-click or Enter in Windows Explorer).
 3. Confirm installation and restart NVDA.
 
@@ -61,9 +61,16 @@ cd Last-item-announcer
 
 # Build the .nvda-addon package (requires Python and scons, or zip manually)
 # The addon source is in the repository root — zip all files except .git and README:
-zip -r last-item-announcer-1.1.1.nvda-addon \
+zip -r last-item-announcer-2.0.0.nvda-addon \
     manifest.ini globalPlugins/ locale/ doc/
 ```
+
+## Troubleshooting
+
+**Beep sounds quiet/less distinct after a long NVDA session?** This is a
+behaviour of NVDA / the Windows audio subsystem on long-running processes,
+not a bug in the add-on — the beep parameters (frequency, duration) never
+change during a session. Restarting NVDA resolves it.
 
 ## Changelog
 
