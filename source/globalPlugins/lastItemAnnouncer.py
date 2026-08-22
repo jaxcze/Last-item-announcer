@@ -495,10 +495,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 newSection = config.conf["lastItemAnnouncer"]
                 for key, value in oldItems:
                     newSection[key] = value
+                # config.conf nepodporuje smazání CELÉ sekce přes
+                # "del config.conf[...]" (AttributeError: __delitem__,
+                # ověřeno naživo) - jen mazání jednotlivých klíčů uvnitř
+                # už existující sekce funguje (stejně jako u
+                # _migrateCountMode níže). Vyprázdníme starou sekci klíč
+                # po klíči, aby se při příštím startu nenašlo nic k
+                # migraci a nepřepsalo to případné novější úpravy.
+                for key, _value in oldItems:
+                    del old[key]
                 log.info(
                     "lastItemAnnouncer: migrováno %d klíčů ze staré sekce "
                     "'listEndAnnouncer'" % len(oldItems))
-            del config.conf["listEndAnnouncer"]
         except Exception as e:
             log.debug("lastItemAnnouncer: migrace ze staré sekce: %r" % e)
 
