@@ -479,17 +479,25 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         migrace při příštím startu neopakuje a nepřepisuje uživatelovy
         nové úpravy zpátky na stará data ze staré verze."""
         try:
-            old = config.conf.get("listEndAnnouncer")
-            if not old:
-                return  # Stará sekce neexistuje - čistá instalace, nic k migraci
-            oldData = dict(old)
-            if oldData:
+            # config.conf.get(...) volané přímo na ConfigManageru NENÍ totéž
+            # co .get() na běžné sekci/dictu - u NVDA config objektu to
+            # nevrací sekci, ale něco jiného, jehož iterace pak shodí
+            # dict(x) chybou "dictionary update sequence element #0 has
+            # length N; 2 is required" (ověřeno naživo v NVDA logu).
+            # Hranatá závorka (jako už dřív _migrateCountMode) je správný,
+            # funkční způsob přístupu k sekci.
+            old = config.conf["listEndAnnouncer"]
+        except KeyError:
+            return  # Stará sekce neexistuje - čistá instalace, nic k migraci
+        try:
+            oldItems = list(old.items())
+            if oldItems:
                 newSection = config.conf["lastItemAnnouncer"]
-                for key, value in oldData.items():
+                for key, value in oldItems:
                     newSection[key] = value
                 log.info(
                     "lastItemAnnouncer: migrováno %d klíčů ze staré sekce "
-                    "'listEndAnnouncer'" % len(oldData))
+                    "'listEndAnnouncer'" % len(oldItems))
             del config.conf["listEndAnnouncer"]
         except Exception as e:
             log.debug("lastItemAnnouncer: migrace ze staré sekce: %r" % e)
