@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
   <meta charset="UTF-8">
-  <title>Oznamovač konca zoznamu</title>
+  <title>Ohlasovanie poslednej položky</title>
   <style>
     body { font-family: Arial, sans-serif; max-width: 52em; margin: 1.5em auto; padding: 0 1em; line-height: 1.6; }
     h1 { border-bottom: 2px solid #333; padding-bottom: .3em; }
@@ -18,34 +18,35 @@
 </head>
 <body>
 
-<h1>Oznamovač konca zoznamu</h1>
-<p><strong>Verzia 1.1.1</strong> &mdash; Doplnok pre NVDA &mdash; Autor: Jan Balák &mdash; Licencia: GPL v2</p>
+<h1>Ohlasovanie poslednej položky</h1>
+<p><strong>Verzia 2.0.0</strong> &mdash; Doplnok pre NVDA &mdash; Autor: Jan Balák &mdash; Licencia: GPL v2</p>
 
 <h2>Popis</h2>
-<p>Oznamovač konca zoznamu rozširuje navigáciu v HTML zoznamoch (<code>ul</code>, <code>ol</code>) o informácie, ktoré NVDA štandardne neoznamuje:</p>
+<p>Ohlasovanie poslednej položky rozširuje navigáciu v HTML zoznamoch (<code>ul</code>, <code>ol</code>) o informácie, ktoré NVDA štandardne neoznamuje:</p>
 <ul>
   <li><strong>Upozornenie na poslednú položku</strong> &mdash; oznamuje (rečou alebo pípnutím) dosiahnutie poslednej položky zoznamu.</li>
   <li><strong>Počítanie pozície</strong> &mdash; zobrazuje aktuálnu pozíciu v zozname, napríklad &bdquo;položka 3 zo 7&ldquo;.</li>
   <li><strong>Úroveň vnorenia</strong> &mdash; oznamuje hĺbku vnorených zoznamov pri zmene úrovne.</li>
   <li><strong>Skok na prvú/poslednú</strong> &mdash; klávesové skratky na presun na začiatok alebo koniec aktuálneho zoznamu.</li>
+  <li><strong>Podpora definičných zoznamov</strong> &mdash; páry termín/definícia v HTML definičných zoznamoch (<code>dl</code>/<code>dt</code>/<code>dd</code>) majú vlastnú navigáciu klávesami I/Shift+I a L/Shift+L, s popiskami &bdquo;Termín:&ldquo;/&bdquo;definícia&ldquo; a so správnym počtom párov.</li>
 </ul>
 <p>Doplnok funguje v <strong>prehliadacom režime</strong> (webové stránky) aj vo <strong>fokusovom režime</strong> (ovládacie prvky aplikácií).</p>
 
 <h2>Inštalácia</h2>
 <ol>
-  <li>Stiahni súbor doplnku: <code>last-item-announcer-1_1_0.nvda-addon</code></li>
+  <li>Stiahni súbor doplnku: <code>last-item-announcer-2.0.0.nvda-addon</code></li>
   <li>Otvor ho v NVDA: dvakrát klikni alebo stlač Enter v Prieskumníkovi.</li>
   <li>Potvrď inštaláciu v zobrazenom dialógu.</li>
   <li>Reštartuj NVDA po výzve.</li>
 </ol>
 
 <h2>Nastavenia</h2>
-<p>Otvor: <strong>NVDA menu &rarr; Predvoľby &rarr; Nastavenia &rarr; Oznamovač konca zoznamu</strong></p>
+<p>Otvor: <strong>NVDA menu &rarr; Predvoľby &rarr; Nastavenia &rarr; Ohlasovanie poslednej položky</strong></p>
 
 <h3>Všeobecné</h3>
 <table>
   <tr><th>Nastavenie</th><th>Popis</th></tr>
-  <tr><td>Zapnúť Oznamovač konca zoznamu</td><td>Hlavný prepínač celého doplnku.</td></tr>
+  <tr><td>Zapnúť Ohlasovanie poslednej položky</td><td>Hlavný prepínač celého doplnku.</td></tr>
   <tr><td>Automaticky oznamovať poslednú položku</td><td>Ak je vypnuté, automatické oznámenia sa potlačia; klávesové skratky stále fungujú.</td></tr>
   <tr><td>Oznamovať v aplikáciách (fokusový režim)</td><td>Zapína oznámenia v aplikačných listboxoch.</td></tr>
   <tr><td>Oznamovať na webe (prehliadací režim)</td><td>Zapína oznámenia na webových stránkach.</td></tr>
@@ -84,16 +85,41 @@
   <tr><td>Kedy oznámiť úroveň</td><td>Pred alebo za textom položky.</td></tr>
 </table>
 
+<h3>Definičné zoznamy (<code>dl</code>)</h3>
+<p>HTML definičné zoznamy (páry termín/definícia, <code>dt</code>/<code>dd</code>) majú vlastnú podporu, oddelenú od nastavení pre bežné <code>ul</code>/<code>ol</code> vyššie.</p>
+<table>
+  <tr><th>Nastavenie</th><th>Popis</th></tr>
+  <tr><td>Popisky termínu/definície a navigácia vnímajúca páry (klávesy I, L)</td>
+      <td>Ak je zaškrtnuté (predvolené), každý termín (<code>dt</code>) a definícia (<code>dd</code>) sa ohlási s popiskom &bdquo;Termín:&ldquo;/&bdquo;definícia&ldquo; a klávesy I/Shift+I a L/Shift+L vnímajú páry termín/definícia namiesto plochého zoznamu. Ak nie je zaškrtnuté, definičné zoznamy sa ohlasujú ako bežný zoznam, bez popiskov, a I/L prechádzajú riadok po riadku.</td></tr>
+  <tr><td>Čítať celé páry termín/definícia naraz na I/Shift+I</td>
+      <td>Ak nie je zaškrtnuté (predvolené), I/Shift+I prechádza na ďalší/predchádzajúci termín alebo definíciu jednotlivo. Ak je zaškrtnuté, I/Shift+I prechádza vždy o celý pár. Prepínateľné aj rýchlym príkazom &bdquo;Prepnúť čítanie celých párov na I/Shift+I&ldquo; nižšie.</td></tr>
+  <tr><td>Oznámenie pre termín (<code>dt</code>) / Oznámenie pre definíciu (<code>dd</code>)</td>
+      <td>Popisok vyslovený pred každým termínom/definíciou. Nechaj prázdne pre predvolený text &bdquo;Termín:&ldquo;/&bdquo;definícia&ldquo;.</td></tr>
+  <tr><td>Oddeľovač medzi termínom a definíciou</td>
+      <td>Vloží sa medzi termín a definíciu pri spoločnom ohlásení. Pre dlhšiu pauzu použi interpunkciu (napr. <code>, , </code>) &mdash; obyčajné medzery ako pauza nefungujú.</td></tr>
+</table>
+
 <h2>Klávesové skratky</h2>
-<p>Doplnok nepriradí predvolené skratky. Priraď ich v:<br>
-<strong>NVDA menu &rarr; Predvoľby &rarr; Klávesové skratky &rarr; Oznamovač konca zoznamu</strong></p>
+<p><strong>I</strong>, <strong>Shift+I</strong>, <strong>L</strong> a <strong>Shift+L</strong> sú v prehliadacom režime priradené už v predvolenom stave (rovnako ako vlastné rýchle navigačné klávesy NVDA, napr. H pre nadpisy) &mdash; prechádzajú na ďalšiu/predchádzajúcu položku zoznamu, alebo na ďalší/predchádzajúci termín/definíciu v definičnom zozname. Mimo prehliadacieho režimu, alebo keď je doplnok (či len jeho podpora definičných zoznamov) vypnutý, sa správajú ako natívne NVDA pre rovnakú klávesu.</p>
+<p>Všetky ostatné príkazy nižšie nemajú predvolenú skratku. Priraď ich v:<br>
+<strong>NVDA menu &rarr; Predvoľby &rarr; Klávesové skratky &rarr; Ohlasovanie poslednej položky</strong></p>
 <table>
   <tr><th>Príkaz</th><th>Popis</th></tr>
+  <tr><td>Prejde na ďalšiu položku zoznamu, alebo na ďalší termín/definíciu (či celý pár) <em>(predvolené: I)</em></td>
+      <td>Natívna rýchla navigačná klávesa prehliadacieho režimu, rozšírená o vnímanie párov v definičnom zozname.</td></tr>
+  <tr><td>Prejde na predchádzajúcu položku, alebo predchádzajúci termín/definíciu <em>(predvolené: Shift+I)</em></td>
+      <td>To isté ako vyššie, opačným smerom.</td></tr>
+  <tr><td>Prejde na ďalší zoznam, definičné zoznamy ohlási so správnym počtom párov <em>(predvolené: L)</em></td>
+      <td>Natívna rýchla navigačná klávesa, opravená tak, aby pri <code>dl</code> ohlásila skutočný počet párov.</td></tr>
+  <tr><td>Prejde na predchádzajúci zoznam, so správnym počtom párov <em>(predvolené: Shift+L)</em></td>
+      <td>To isté ako vyššie, opačným smerom.</td></tr>
+  <tr><td>Prepnúť čítanie celých párov na I/Shift+I</td>
+      <td>Rýchly prepínač pre nastavenie &bdquo;Čítať celé páry termín/definícia naraz&ldquo; vyššie.</td></tr>
   <tr><td>Oznámiť pozíciu a prečítať položku</td><td>Vysloví pozíciu vo zvolenom formáte a prečíta celý obsah položky. Ak je to relevantné, doplní aj označenie &bdquo;posledná položka&ldquo; a úroveň vnorenia &mdash; každé samostatne podľa vlastného nastavenia polohy (&bdquo;Kedy oznámiť poslednú položku&ldquo; / &bdquo;Kedy oznámiť úroveň&ldquo;): pri voľbe &bdquo;Na začiatku&ldquo; sa ozve pred čítaním obsahu, pri voľbe &bdquo;Na konci&ldquo; až po prečítaní celej položky.</td></tr>
   <tr><td>Oznámiť iba číslo pozície</td><td>Vysloví úroveň vnorenia (za rovnakých podmienok ako vyššie) a číslo pozície (napr. &bdquo;3 zo 7&ldquo;) v poradí podľa nastavenia &bdquo;Kedy oznámiť úroveň&ldquo; (pred alebo za pozíciou). Obsah položky sa nečíta.</td></tr>
   <tr><td>Prejsť na prvú položku aktuálneho zoznamu</td><td>Presunie fokus na prvú položku.</td></tr>
   <tr><td>Prejsť na poslednú položku aktuálneho zoznamu</td><td>Presunie fokus na poslednú položku.</td></tr>
-  <tr><td>Zapnúť alebo vypnúť Oznamovač konca zoznamu</td><td>Rýchlo prepína celý doplnok.</td></tr>
+  <tr><td>Zapnúť alebo vypnúť Ohlasovanie poslednej položky</td><td>Rýchlo prepína celý doplnok.</td></tr>
   <tr><td>Zapnúť alebo vypnúť počítanie pozície</td><td>Prepína medzi <em>Oba typy</em> a <em>Vypnuté</em>.</td></tr>
   <tr><td>Oznámiť úroveň vnorenia aktuálneho zoznamu</td><td>Hlási hĺbku vnorenia na aktuálnej pozícii kurzora.</td></tr>
   <tr><td>Zapnúť alebo vypnúť oznamovanie úrovne vnorenia</td><td>Prepína medzi <em>Všetky úrovne</em> a <em>Vypnuté</em>.</td></tr>
@@ -104,6 +130,13 @@
 </div>
 
 <h2>Prehľad zmien</h2>
+<h3>Verzia 2.0.0</h3>
+<ul>
+  <li>Pridaná plná podpora definičných zoznamov (<code>dl</code>/<code>dt</code>/<code>dd</code>): vlastná navigácia párov klávesami I/Shift+I a L/Shift+L, vyslovené popisky termínu/definície, správny počet párov, a nové nastavenie/rýchly príkaz na čítanie párov jednotlivo alebo naraz.</li>
+  <li>Premenované z &bdquo;Oznamovač konca zoznamu&ldquo; na &bdquo;Ohlasovanie poslednej položky&ldquo;. Ak máš starý doplnok nainštalovaný pod pôvodným názvom, táto verzia ho pri štarte rozpozná a požiada ťa o jeho odinštalovanie &mdash; nastavenia sa prenesú automaticky.</li>
+  <li>Znížená minimálna požadovaná verzia NVDA z 2025.3 na 2022.1.</li>
+  <li>Opravených niekoľko chýb pri oznámení poslednej položky, počítaní pozície a rýchlych prepínačoch. Úplný zoznam je v <a href="https://github.com/jaxcze/Last-item-announcer/blob/main/CHANGES.md">CHANGES.md</a>.</li>
+</ul>
 <h3>Verzia 1.1.1</h3>
 <ul>
   <li>Príkazy &bdquo;Oznámiť pozíciu a prečítať položku&ldquo; a &bdquo;Oznámiť iba číslo pozície&ldquo; teraz oznámia aj úroveň vnorenia &mdash; ak je oznamovanie úrovne zapnuté a aktuálna úroveň dosahuje nastavený prah. Na nižších úrovniach (pod prahom) sa správajú ako predtým.</li>
@@ -125,7 +158,7 @@
 </ul>
 
 <h2>Kompatibilita</h2>
-<p>Minimálna verzia NVDA: <strong>2025.3.0</strong> &mdash; Testované s NVDA: <strong>2026.1.1</strong></p>
+<p>Minimálna verzia NVDA: <strong>2022.1.0</strong> &mdash; Testované s NVDA: <strong>2026.1.1</strong></p>
 
 <h2>Licencia</h2>
 <p><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GNU General Public License, verzia 2</a></p>

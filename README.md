@@ -1,6 +1,6 @@
 # Last Item Announcer – NVDA Add-on
 
-**Version:** 2.0.0 &nbsp;|&nbsp; **NVDA:** 2025.3.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
+**Version:** 2.0.0 &nbsp;|&nbsp; **NVDA:** 2022.1.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
 
 An NVDA add-on that enhances navigation in HTML lists (`ul`, `ol`) by announcing information NVDA does not provide by default.
 
@@ -12,12 +12,15 @@ An NVDA add-on that enhances navigation in HTML lists (`ul`, `ol`) by announcing
 | Position counting | Shows your current position: "item 3 of 7" — for every item, not just the last |
 | Nesting level | Announces the depth of nested lists when the level changes |
 | Jump shortcuts | Keyboard commands to jump to the first or last item of the current list |
+| Definition lists | Dedicated I/Shift+I and L/Shift+L pair-aware navigation for `dl`/`dt`/`dd`, with spoken term/definition labels and correct pair counts |
 
 Works in **browse mode** (web pages in Firefox, Chrome, Edge…) and **focus mode** (application list controls).
 
 ## Keyboard commands
 
-No default shortcuts are assigned — assign them in **NVDA menu → Preferences → Input Gestures → Last Item Announcer**:
+**I**, **Shift+I**, **L** and **Shift+L** are assigned by default in browse mode (like NVDA's own quick-navigation keys, e.g. H for headings) — they move to the next/previous list item, or the next/previous term/definition in a definition list. A "Toggle whole-pair reading on I/Shift+I" quick-access command switches between reading term/definition pairs individually or together.
+
+Every other command has no default shortcut — assign them in **NVDA menu → Preferences → Input Gestures → Last Item Announcer**:
 
 - Announce position and read the full item (includes the nesting level, if level announcement is configured and the threshold is reached)
 - Announce only the position number (includes the nesting level under the same conditions)
@@ -40,7 +43,7 @@ Or install directly from the **NVDA Add-on Store** (search for *Last Item Announ
 
 **NVDA menu → Preferences → Settings → Last Item Announcer**
 
-Full documentation (all settings and commands) is available in the Help button in the settings panel, or in `doc/<lang>/readme.html` inside the add-on package.
+Full documentation (all settings and commands) is in `doc/<lang>/readme.html` inside the add-on package (opened from **NVDA menu → Help → Last Item Announcer** once installed).
 
 ## Languages
 
@@ -57,12 +60,12 @@ Contributions for additional languages are welcome — see [CONTRIBUTING.md](CON
 
 ```bash
 git clone https://github.com/jaxcze/Last-item-announcer.git
-cd Last-item-announcer
+cd Last-item-announcer/source
 
-# Build the .nvda-addon package (requires Python and scons, or zip manually)
-# The addon source is in the repository root — zip all files except .git and README:
-zip -r last-item-announcer-2.0.0.nvda-addon \
-    manifest.ini globalPlugins/ locale/ doc/
+# Build the .nvda-addon package by zipping the source/ directory's own
+# contents (manifest.ini must sit at the root of the zip, not under source/):
+zip -r ../last-item-announcer-2.0.0.nvda-addon \
+    manifest.ini doc/ globalPlugins/ locale/
 ```
 
 ## Troubleshooting

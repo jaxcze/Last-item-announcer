@@ -19,7 +19,7 @@
 <body>
 
 <h1>Last Item Announcer</h1>
-<p><strong>Version 1.1.1</strong> &mdash; NVDA Add-on &mdash; Author: Jan Balák &mdash; License: GPL v2</p>
+<p><strong>Version 2.0.0</strong> &mdash; NVDA Add-on &mdash; Author: Jan Balák &mdash; License: GPL v2</p>
 
 <h2>Description</h2>
 <p>Last Item Announcer enhances navigation in HTML lists (<code>ul</code>, <code>ol</code>) by providing information NVDA does not announce by default:</p>
@@ -28,12 +28,13 @@
   <li><strong>Position counting</strong> &mdash; shows your current position, for example &ldquo;item 3 of 7&rdquo;, as you move through any item.</li>
   <li><strong>Nesting level</strong> &mdash; announces the depth of nested lists when the level changes.</li>
   <li><strong>Jump shortcuts</strong> &mdash; keyboard commands to move directly to the first or last item of the current list.</li>
+  <li><strong>Definition list support</strong> &mdash; term/definition pairs in HTML definition lists (<code>dl</code>/<code>dt</code>/<code>dd</code>) get their own dedicated I/Shift+I and L/Shift+L navigation, with spoken &ldquo;Term:&rdquo;/&ldquo;definition&rdquo; labels and a correct pair count.</li>
 </ul>
 <p>The add-on works in both <strong>browse mode</strong> (web pages in Firefox, Chrome, Edge&hellip;) and <strong>focus mode</strong> (application list controls).</p>
 
 <h2>Installation</h2>
 <ol>
-  <li>Download the add-on file: <code>last-item-announcer-1_1_0.nvda-addon</code></li>
+  <li>Download the add-on file: <code>last-item-announcer-2.0.0.nvda-addon</code></li>
   <li>Open it with NVDA: double-click or press Enter on it in Windows Explorer.</li>
   <li>Confirm installation in the dialog that appears.</li>
   <li>Restart NVDA when prompted.</li>
@@ -102,11 +103,36 @@
   <tr><td>When to announce the level</td><td>Before or after the item text.</td></tr>
 </table>
 
+<h3>Definition lists (<code>dl</code>)</h3>
+<p>HTML definition lists (term/definition pairs, <code>dt</code>/<code>dd</code>) get dedicated support, separate from the plain <code>ul</code>/<code>ol</code> settings above.</p>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td>Term/definition labels and pair-aware navigation (I, L keys)</td>
+      <td>When checked (default), each term (<code>dt</code>) and definition (<code>dd</code>) is announced with a &ldquo;Term:&rdquo;/&ldquo;definition&rdquo; label, and I/Shift+I and L/Shift+L become aware of term/definition pairs instead of treating the list as one flat sequence. When unchecked, definition lists are announced like any other list, with no extra labels, and I/L navigate line by line as usual.</td></tr>
+  <tr><td>Read whole term/definition pairs together on I/Shift+I</td>
+      <td>When unchecked (default), I/Shift+I move to the next/previous term or definition individually &mdash; e.g. first press announces &ldquo;Term: X&rdquo;, the next press &ldquo;definition: Y&rdquo; &mdash; and entering a definition list with L/Shift+L likewise announces only the first/last term. When checked, I/Shift+I move a whole pair at a time, announcing the term and its definition together, and L/Shift+L announces the whole first/last pair. Either way, the last-item beep/announcement still fires on reaching the last term. Also toggleable with the &ldquo;Toggle whole-pair reading on I/Shift+I&rdquo; quick-access command below.</td></tr>
+  <tr><td>Announcement for term (<code>dt</code>) / Announcement for definition (<code>dd</code>)</td>
+      <td>The label spoken before each term/definition. Leave empty to use the default, localised &ldquo;Term:&rdquo;/&ldquo;definition&rdquo; text.</td></tr>
+  <tr><td>Separator between term and definition</td>
+      <td>Inserted between the term and definition when they're announced together as one message. Leave empty for the default separator. For a longer pause, use extra punctuation (e.g. <code>, , </code> or <code>... </code>) &mdash; plain spaces don't work as a pause in synthesized speech.</td></tr>
+</table>
+
 <h2>Keyboard shortcuts</h2>
-<p>The add-on does not assign default keyboard shortcuts to avoid conflicts with other add-ons. You assign them in:</p>
+<p><strong>I</strong>, <strong>Shift+I</strong>, <strong>L</strong> and <strong>Shift+L</strong> are assigned by default in browse mode (like NVDA's own quick-navigation keys, e.g. H for headings) &mdash; they move to the next/previous list item, or the next/previous term/definition inside a definition list. Outside browse mode, or when the add-on (or just its definition-list support) is turned off, they fall back to NVDA's native behaviour for that same key.</p>
+<p>Every other command below has no default shortcut, to avoid conflicts with other add-ons. Assign them in:</p>
 <p><strong>NVDA menu &rarr; Preferences &rarr; Input Gestures &rarr; Last Item Announcer</strong></p>
 <table>
   <tr><th>Command</th><th>Description</th></tr>
+  <tr><td>Moves to the next list item, or the next term/definition (or whole pair) inside a definition list <em>(default: I)</em></td>
+      <td>Native browse-mode quick-navigation key, extended with definition-list pair awareness &mdash; see &ldquo;Definition lists&rdquo; above.</td></tr>
+  <tr><td>Moves to the previous list item, or the previous term/definition (or whole pair) <em>(default: Shift+I)</em></td>
+      <td>Same as above, in reverse.</td></tr>
+  <tr><td>Moves to the next list, announcing definition lists with their number of term/definition pairs <em>(default: L)</em></td>
+      <td>Native browse-mode quick-navigation key, corrected to announce the actual pair count for definition lists (NVDA's own count is otherwise wrong for <code>dl</code>).</td></tr>
+  <tr><td>Moves to the previous list, announcing definition lists with their number of term/definition pairs <em>(default: Shift+L)</em></td>
+      <td>Same as above, in reverse.</td></tr>
+  <tr><td>Toggle whole-pair reading on I/Shift+I</td>
+      <td>Quick-access switch for the &ldquo;Read whole term/definition pairs together&rdquo; setting above.</td></tr>
   <tr><td>Announce position and read item</td>
       <td>Speaks the position in the chosen format and reads the full item content. Where applicable, also adds the &ldquo;last item&rdquo; indication and the nesting level &mdash; each independently, according to its own position setting (&ldquo;When to announce the last item&rdquo; / &ldquo;When to announce the level&rdquo;): with &ldquo;At the start&rdquo; selected it is spoken before the content is read, with &ldquo;At the end&rdquo; selected it is spoken only after the whole item has been read.</td></tr>
   <tr><td>Announce only position number</td>
@@ -143,6 +169,14 @@ or changes over the course of a session &mdash; the beep parameters
 
 <h2>Changelog</h2>
 
+<h3>Version 2.0.0</h3>
+<ul>
+  <li>Added full support for definition lists (<code>dl</code>/<code>dt</code>/<code>dd</code>): dedicated I/Shift+I and L/Shift+L pair-aware navigation, spoken term/definition labels, correct pair counts, and a new setting/quick-access command to read term/definition pairs individually or as a whole.</li>
+  <li>Renamed from &ldquo;List End Announcer&rdquo; to &ldquo;Last Item Announcer&rdquo;, matching its actual name. If the old add-on is still installed under its previous name, this version detects it on startup and asks you to remove it &mdash; your settings are migrated automatically.</li>
+  <li>Lowered the minimum required NVDA version from 2025.3 to 2022.1.</li>
+  <li>Fixed several bugs affecting the last-item indication, item position counting, and the quick-access toggle commands for counting/nesting level not restoring your exact prior configuration. See <a href="https://github.com/jaxcze/Last-item-announcer/blob/main/CHANGES.md">CHANGES.md</a> for the full list.</li>
+</ul>
+
 <h3>Version 1.1.1</h3>
 <ul>
   <li>The &ldquo;Announce position and read item&rdquo; and &ldquo;Announce only position number&rdquo; commands now also include the nesting level &mdash; when level announcement is enabled in settings and the current level reaches the configured threshold. At lower levels (below the threshold) they behave exactly as before.</li>
@@ -171,7 +205,7 @@ or changes over the course of a session &mdash; the beep parameters
 </ul>
 
 <h2>Compatibility</h2>
-<p>Minimum NVDA version: <strong>2025.3.0</strong><br>
+<p>Minimum NVDA version: <strong>2022.1.0</strong><br>
 Last tested with NVDA: <strong>2026.1.1</strong></p>
 
 <h2>License</h2>
