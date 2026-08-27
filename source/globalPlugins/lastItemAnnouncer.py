@@ -1434,6 +1434,86 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
         ui.message(", ".join(p for p in msg_parts if p))
 
+    def _jumpIntoNearestDl(self, forward, ti, wholePair):
+        """Tichý výhled používaný I/Shift+I, když stojíme mimo jakýkoli <dl>.
+
+        Nativní quicknav "další/předchozí položka seznamu" prvky uvnitř <dl>
+        (dt/dd) vůbec neprochází — <dl> má roli DEFINITIONLIST, ne LIST — takže
+        by ho beze zbytku přeskočil. Tiše proto ověříme, jestli není <dl> blíž
+        než další skutečná <li>; pokud ano, skočíme na jeho okrajový prvek a
+        oznámíme ho: celý pár (wholePair=True, párový režim), nebo jen jeden
+        termín/definici (wholePair=False, jednotlivý režim). V jednotlivém
+        režimu dopředu přistaneme na prvním <dt>, dozadu na posledním <dd> —
+        aby další stisk I/Shift+I plynule pokračoval po jednotlivých prvcích
+        dovnitř (poslední <dt> by jinak dozadu přeskočilo své <dd>).
+
+        Vrací True, pokud skok proběhl (volající pak už nic nedělá), jinak False.
+        """
+        try:
+            fromInfo = ti.selection.copy()
+        except Exception:
+            return False
+        try:
+            listInfo = self._silentlyFindNextNode(ti, "list", forward, fromInfo)
+            if listInfo is None:
+                return False
+            try:
+                listObj = listInfo.NVDAObjectAtStart
+                foundDl = (listObj if self._isDlObject(listObj)
+                           else self._getDlAncestor(listObj))
+            except Exception:
+                foundDl = None
+            if foundDl is None:
+                return False
+            # Je <dl> blíž (nebo shodně) než další skutečná <li>?
+            itemInfo = self._silentlyFindNextNode(ti, "listItem", forward, fromInfo)
+            if itemInfo is not None:
+                try:
+                    cmp = listInfo.compareEndPoints(itemInfo, "startToStart")
+                    closer = (cmp <= 0) if forward else (cmp >= 0)
+                except Exception:
+                    closer = True
+                if not closer:
+                    return False
+            edgeDT = (self._getFirstDT(foundDl) if forward
+                      else self._getLastDT(foundDl))
+            if edgeDT is None:
+                return False
+            cnt = self._countDlPairs(foundDl)
+
+            if wholePair or forward:
+                target = edgeDT
+            else:
+                target = self._findMatchingDD(edgeDT) or edgeDT
+
+            try:
+                info = ti.makeTextInfo(target)
+                info.collapse()
+                ti.selection = info
+            except Exception as e:
+                log.debug("lastItemAnnouncer: dl jump caret: %r" % e)
+
+            speech.cancelSpeech()
+            self._lastDlObj = foundDl
+
+            if wholePair:
+                ddObj = self._findMatchingDD(edgeDT)
+                idx, total, isLast = (
+                    self._getDlPairInfo(edgeDT) or (None, None, False))
+                self._lastDlPairObj = edgeDT
+                if isLast:
+                    self._lastDlAnnouncedPairDT = edgeDT
+                self._speakDlPair(edgeDT, ddObj, foundDl, idx, total, isLast,
+                                  prefixCountMsg=_dlListAnnouncement(cnt))
+            else:
+                tag = "dt" if target is edgeDT else "dd"
+                self._announceDlElement(
+                    tag, target, prefixCountMsg=_dlListAnnouncement(cnt))
+            return True
+        except Exception as e:
+            log.debug("lastItemAnnouncer: dl lookahead error: %r" % e)
+            return False
+
     # ── Navigace I/Shift+I v definičních seznamech ───────────────────────────
 
     def _handleDlItemNav(self, gesture, forward):
@@ -1493,66 +1573,16 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         páry termín/definice a čte je dohromady jednou zprávou."""
         # ── Nejsme v dl: možná dl leží mezi námi a dalším li ─────────────────
         if startDtDd is None and dl is None:
-            # Tichý výhled: porovnáme, co je blíže – seznam nebo položka seznamu
-            jumped = False
-            try:
-                fromInfo = ti.selection.copy()
-                listInfo = self._silentlyFindNextNode(ti, "list", forward, fromInfo)
-                if listInfo is not None:
-                    try:
-                        listObj = listInfo.NVDAObjectAtStart
-                        foundDl = listObj if self._isDlObject(listObj) else self._getDlAncestor(listObj)
-                    except Exception:
-                        foundDl = None
-                    if foundDl is not None:
-                        itemInfo = self._silentlyFindNextNode(
-                            ti, "listItem", forward, fromInfo)
-                        useDl = True
-                        if itemInfo is not None:
-                            try:
-                                cmp = listInfo.compareEndPoints(
-                                    itemInfo, "startToStart")
-                                useDl = (cmp <= 0) if forward else (cmp >= 0)
-                            except Exception:
-                                useDl = True
-                        if useDl:
-                            targetDT = (
-                                self._getFirstDT(foundDl) if forward
-                                else self._getLastDT(foundDl)
-                            )
-                            if targetDT is not None:
-                                try:
-                                    info = ti.makeTextInfo(targetDT)
-                                    info.collapse()
-                                    ti.selection = info
-                                except Exception as e:
-                                    log.debug(
-                                        "lastItemAnnouncer: dl jump caret: %r" % e)
-                                ddObj = self._findMatchingDD(targetDT)
-                                pairInfo = self._getDlPairInfo(targetDT)
-                                idx, total, isLast = pairInfo or (None, None, False)
-                                speech.cancelSpeech()
-                                cnt = self._countDlPairs(foundDl)
-                                self._lastDlPairObj = targetDT
-                                self._lastDlObj = foundDl
-                                if isLast:
-                                    self._lastDlAnnouncedPairDT = targetDT
-                                self._speakDlPair(
-                                    targetDT, ddObj, foundDl, idx, total, isLast,
-                                    prefixCountMsg=_dlListAnnouncement(cnt))
-                                jumped = True
-            except Exception as e:
-                log.debug("lastItemAnnouncer: dl lookahead error: %r" % e)
-
-            if not jumped:
-                if boundScript is not None:
-                    try:
-                        boundScript(gesture)
-                    except Exception as e:
-                        log.debug("lastItemAnnouncer: native list item: %r" % e)
-                        gesture.send()
-                else:
+            if self._jumpIntoNearestDl(forward, ti, wholePair=True):
+                return
+            if boundScript is not None:
+                try:
+                    boundScript(gesture)
+                except Exception as e:
+                    log.debug("lastItemAnnouncer: native list item: %r" % e)
                     gesture.send()
+            else:
+                gesture.send()
             return
 
         # ── Jsme v dl: navigujeme mezi dt páry ───────────────────────────────
@@ -1604,11 +1634,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     def _handleDlElementNav(self, gesture, forward, ti, boundScript, startDtDd, dl):
         """I/Shift+I v režimu 'jednotlivě' (výchozí): krok po jednom termínu
         nebo definici, každý s vlastním popiskem - stejná zrnitost jako
-        nativní 'další/předchozí položka seznamu'. Mimo dl se nedělá žádný
-        tichý výhled (na rozdíl od _handleDlPairNav) - chová se přesně jako
-        nativní 'I' bez tohoto doplňku, protože dt/dd nejsou skutečné
-        položky seznamu a nativní quicknav by na ně stejně nenarazil."""
+        nativní 'další/předchozí položka seznamu'. Mimo jakýkoli <dl> se
+        stejně jako v párovém režimu tiše ověří, jestli není <dl> blíž než
+        další <li>, a pokud ano, skočí se dovnitř (viz _jumpIntoNearestDl) -
+        jinak by nativní quicknav <dl> úplně přeskočil, protože dt/dd nejsou
+        skutečné položky seznamu."""
         if startDtDd is None and dl is None:
+            if self._jumpIntoNearestDl(forward, ti, wholePair=False):
+                return
             if boundScript is not None:
                 try:
                     boundScript(gesture)
@@ -1670,7 +1703,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
         """Ohlásí jeden termín nebo definici (popisek + text), volitelně s
         prefixem (např. oznámení počtu párů při vstupu do nového dl přes
         L v jednotlivém režimu). Řeší i počítání pořadí (countDl) a
-        pípnutí/řeč 'poslední položka' - to vše jen pro dt, viz níže.
+        pípnutí/řeč 'poslední položka' - to jednou za poslední PÁR, na tom
+        z prvků dt/dd, který navigace potká první (viz níže).
         Nehýbe kurzorem ani nevolá speech.cancelSpeech() - to má na
         starosti volající, protože se to liší podle kontextu (I vs L)."""
         # Potlačíme hook pro tuhle položku (oznamujeme sami)
@@ -1695,17 +1729,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
             else:
                 parts_after.append(posMsg)
 
-        # "Poslední položka" (řeč/pípnutí) patří jen dt, ne jeho dd - jde o
-        # oznámení "dosáhli jste posledního TERMÍNU", explicitně požadováno
-        # jen na dt, aby se u dlouhé definice neozvalo znovu na dd.
+        # "Poslední položka" (řeč/pípnutí) patří poslednímu PÁRU dt+dd jako
+        # celku a ozve se jen jednou - na tom z prvků, který navigace potká
+        # první: dopředu (I) na posledním dt, dozadu (Shift+I) na posledním
+        # dd. Stejně to dělá i šipková navigace přes háček speakTextInfo a
+        # párový režim; dedup přes _lastDlAnnouncedPairDT (klíčem je vždy dt
+        # páru) zajistí, že druhý prvek téhož páru už znovu nepípne.
         doBeep = False
         alreadyAnnounced = (
             dtObj is not None
             and self._lastDlAnnouncedPairDT is not None
             and dtObj == self._lastDlAnnouncedPairDT
         )
-        if tag == "dt" and isLast and not alreadyAnnounced and getConf("autoAnnounce"):
-            self._lastDlAnnouncedPairDT = dtObj
+        if isLast and not alreadyAnnounced and getConf("autoAnnounce"):
+            if dtObj is not None:
+                self._lastDlAnnouncedPairDT = dtObj
             mode = getConf("announcementMode")
             if mode in (0, 2):
                 liMsg = self._lastItemMessage(idx, total)
