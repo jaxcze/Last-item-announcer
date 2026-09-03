@@ -162,12 +162,12 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 		self.enabledCheckbox.SetValue(getConf("enabled"))
 
 		self.autoCheckbox = helper.addItem(
-			wx.CheckBox(self, label=_("&Automatically announce the last item"))
+			wx.CheckBox(self, label=_("&Automatically announce the last item")),
 		)
 		self.autoCheckbox.SetValue(getConf("autoAnnounce"))
 
 		self.appsCheckbox = helper.addItem(
-			wx.CheckBox(self, label=_("Announce in &applications (focus mode)"))
+			wx.CheckBox(self, label=_("Announce in &applications (focus mode)")),
 		)
 		self.appsCheckbox.SetValue(getConf("announceInApps"))
 
@@ -181,7 +181,9 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 
 		modeChoices = [_("Speech only"), _("Beep only"), _("Speech and beep")]
 		self.modeCombo = lastHelper.addLabeledControl(
-			_("Last item announcement &mode:"), wx.Choice, choices=modeChoices
+			_("Last item announcement &mode:"),
+			wx.Choice,
+			choices=modeChoices,
 		)
 		self.modeCombo.SetSelection(getConf("announcementMode"))
 
@@ -193,21 +195,33 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			_("Custom"),
 		]
 		self.fmtCombo = lastHelper.addLabeledControl(
-			_("Last item announcement &format:"), wx.Choice, choices=fmtChoices
+			_("Last item announcement &format:"),
+			wx.Choice,
+			choices=fmtChoices,
 		)
 		self.fmtCombo.SetSelection(getConf("lastItemFormat"))
 		self.fmtCombo.Bind(wx.EVT_CHOICE, self.onFormatChange)
 
 		self.lastPosCombo = lastHelper.addLabeledControl(
-			_("When to announce the &last item:"), wx.Choice, choices=whenChoices
+			_("When to announce the &last item:"),
+			wx.Choice,
+			choices=whenChoices,
 		)
 		self.lastPosCombo.SetSelection(getConf("lastItemPosition"))
 
 		self.freqSpin = lastHelper.addLabeledControl(
-			_("Beep &frequency (Hz):"), wx.SpinCtrl, min=200, max=4000, initial=getConf("beepFrequency")
+			_("Beep &frequency (Hz):"),
+			wx.SpinCtrl,
+			min=200,
+			max=4000,
+			initial=getConf("beepFrequency"),
 		)
 		self.durSpin = lastHelper.addLabeledControl(
-			_("Beep &duration (ms):"), wx.SpinCtrl, min=20, max=1000, initial=getConf("beepDuration")
+			_("Beep &duration (ms):"),
+			wx.SpinCtrl,
+			min=20,
+			max=1000,
+			initial=getConf("beepDuration"),
 		)
 
 		self.testBtn = lastHelper.addItem(wx.Button(self, label=_("&Test beep")))
@@ -242,10 +256,12 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			_("Custom"),
 		]
 		cntHelper.addItem(
-			wx.StaticText(self, label=_("Format and timing below apply to the list types checked above:"))
+			wx.StaticText(self, label=_("Format and timing below apply to the list types checked above:")),
 		)
 		self.countFmtCombo = cntHelper.addLabeledControl(
-			_("Count &format:"), wx.Choice, choices=countFmtChoices
+			_("Count &format:"),
+			wx.Choice,
+			choices=countFmtChoices,
 		)
 		self.countFmtCombo.SetSelection(getConf("countFormat"))
 		self.countFmtCombo.Bind(wx.EVT_CHOICE, self.onCountFmtChange)
@@ -256,12 +272,14 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 		helpText = _(
 			"Placeholders: %a or {index} = current item number, "
 			"%s or {total} = total number of items. "
-			"Example: %a/%s or {index} of {total}"
+			"Example: %a/%s or {index} of {total}",
 		)
 		self.customHelp = cntHelper.addItem(wx.StaticText(self, label=helpText))
 
 		self.countPosCombo = cntHelper.addLabeledControl(
-			_("When to announce the &count:"), wx.Choice, choices=whenChoices
+			_("When to announce the &count:"),
+			wx.Choice,
+			choices=whenChoices,
 		)
 		self.countPosCombo.SetSelection(getConf("countPosition"))
 
@@ -274,17 +292,25 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			_("From a chosen level"),
 		]
 		self.levelCombo = helper.addLabeledControl(
-			_("Announce nesting &level:"), wx.Choice, choices=levelChoices
+			_("Announce nesting &level:"),
+			wx.Choice,
+			choices=levelChoices,
 		)
 		self.levelCombo.SetSelection(getConf("levelMode"))
 		self.levelCombo.Bind(wx.EVT_CHOICE, self.onLevelChange)
 
 		self.levelThreshold = helper.addLabeledControl(
-			_("Announce from le&vel:"), wx.SpinCtrl, min=1, max=20, initial=getConf("levelThreshold")
+			_("Announce from le&vel:"),
+			wx.SpinCtrl,
+			min=1,
+			max=20,
+			initial=getConf("levelThreshold"),
 		)
 
 		self.levelPosCombo = helper.addLabeledControl(
-			_("When to announce the le&vel:"), wx.Choice, choices=whenChoices
+			_("When to announce the le&vel:"),
+			wx.Choice,
+			choices=whenChoices,
 		)
 		self.levelPosCombo.SetSelection(getConf("levelPosition"))
 
@@ -302,9 +328,9 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 					"keys): announces each term (<dt>) and definition (<dd>) "
 					"with a label, and makes I/Shift+I and L/Shift+L aware of "
 					"term/definition pairs instead of treating them as one "
-					"flat list"
+					"flat list",
 				),
-			)
+			),
 		)
 		self.defListCheckbox.SetValue(getConf("defListEnabled"))
 		dlHelper.addItem(
@@ -314,16 +340,16 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 					"The term/definition labels are configurable below. When "
 					"unchecked, definition lists are announced like any other "
 					"list, with no extra labels, and I/L navigate line by line "
-					"as usual."
+					"as usual.",
 				),
-			)
+			),
 		)
 
 		self.dlWholePairCheckbox = dlHelper.addItem(
 			wx.CheckBox(
 				self,
 				label=_("&Read whole term/definition pairs together on I/Shift+I (instead of one at a time)"),
-			)
+			),
 		)
 		self.dlWholePairCheckbox.SetValue(getConf("dlWholePairMode"))
 		dlHelper.addItem(
@@ -343,9 +369,9 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 					"term, and plain arrow-key navigation is not affected by this "
 					"setting. This can also be switched at any time with the "
 					'"Toggle whole-pair reading on I/Shift+I" command, '
-					"assignable in Input Gestures."
+					"assignable in Input Gestures.",
 				),
-			)
+			),
 		)
 
 		self.termTextCtrl = dlHelper.addLabeledControl(_("Announcement for &term (<dt>):"), wx.TextCtrl)
@@ -353,13 +379,15 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 		self.termTextCtrl.SetHint(_defaultTermText())
 
 		self.definitionTextCtrl = dlHelper.addLabeledControl(
-			_("Announcement for &definition (<dd>):"), wx.TextCtrl
+			_("Announcement for &definition (<dd>):"),
+			wx.TextCtrl,
 		)
 		self.definitionTextCtrl.SetValue(getConf("definitionText"))
 		self.definitionTextCtrl.SetHint(_defaultDefinitionText())
 
 		self.pairSeparatorCtrl = dlHelper.addLabeledControl(
-			_('Separator between term and de&finition (e.g. ", " or "... " for a longer pause):'), wx.TextCtrl
+			_('Separator between term and de&finition (e.g. ", " or "... " for a longer pause):'),
+			wx.TextCtrl,
 		)
 		self.pairSeparatorCtrl.SetValue(getConf("pairSeparator"))
 		self.pairSeparatorCtrl.SetHint(_defaultPairSeparator())
@@ -380,7 +408,7 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			"into speech, because they mishandle very short or empty "
 			"audio segments; punctuation avoids this since it goes "
 			"through the synthesizer's normal, safe pause handling "
-			"instead of raw inserted silence."
+			"instead of raw inserted silence.",
 		)
 		dlHelper.addItem(wx.StaticText(self, label=dlHelp))
 
@@ -456,7 +484,7 @@ _HTML_APP_MODULES = frozenset(
 		"vivaldi",
 		"chromium",
 		"librewolf",
-	}
+	},
 )
 
 
@@ -550,7 +578,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				for key, value in oldItems:
 					newSection[key] = value
 				log.info(
-					"lastItemAnnouncer: migrováno %d klíčů ze staré sekce 'listEndAnnouncer'" % len(oldItems)
+					"lastItemAnnouncer: migrováno %d klíčů ze staré sekce 'listEndAnnouncer'" % len(oldItems),
 				)
 			# Nejlepší úsilí o úklid staré sekce (viz _deleteFromAllProfiles);
 			# na správnost/idempotenci migrace to nemá vliv, tu jistí příznak.
@@ -618,7 +646,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				'Please open the Add-on Store, find "List End '
 				'Announcer", and remove it - your settings have already '
 				'been transferred to this new version, "Last Item '
-				'Announcer".'
+				'Announcer".',
 			),
 			# Translators: titulek dialogu s upozorněním na starou verzi doplňku
 			_("Last Item Announcer"),
@@ -650,7 +678,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				setConf("countDl", mode == 3)
 				log.info(
 					"lastItemAnnouncer: migrován countMode=%d → ul=%s ol=%s dl=%s"
-					% (mode, getConf("countUl"), getConf("countOl"), getConf("countDl"))
+					% (mode, getConf("countUl"), getConf("countOl"), getConf("countDl")),
 				)
 			# Nejlepší úsilí o úklid starého klíče (viz _deleteFromAllProfiles).
 			self._deleteFromAllProfiles("lastItemAnnouncer", "countMode")
@@ -1481,7 +1509,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		ddText = self._getObjectText(ddObj) if ddObj else ""
 		sep = _getPairSeparator()
 		pair = "{term} {dt}{sep}{definition} {dd}".format(
-			term=_getTermText(), dt=dtText, sep=sep, definition=_getDefinitionText(), dd=ddText
+			term=_getTermText(),
+			dt=dtText,
+			sep=sep,
+			definition=_getDefinitionText(),
+			dd=ddText,
 		)
 
 		parts_before = []
@@ -1584,7 +1616,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				if isLast:
 					self._lastDlAnnouncedPairDT = edgeDT
 				self._speakDlPair(
-					edgeDT, ddObj, foundDl, idx, total, isLast, prefixCountMsg=_dlListAnnouncement(cnt)
+					edgeDT,
+					ddObj,
+					foundDl,
+					idx,
+					total,
+					isLast,
+					prefixCountMsg=_dlListAnnouncement(cnt),
 				)
 			else:
 				tag = "dt" if target is edgeDT else "dd"
@@ -1640,7 +1678,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		dl = self._getDlAncestor(startObj) if startDtDd is None else self._getDlAncestor(startDtDd[1])
 		log.info(
 			"lastItemAnnouncer I: startDtDd=%r dl=%r"
-			% (None if startDtDd is None else startDtDd[0], dl is not None)
+			% (None if startDtDd is None else startDtDd[0], dl is not None),
 		)
 
 		if getConf("dlWholePairMode"):
@@ -1880,7 +1918,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			_a = getattr(obj, "IA2Attributes", {}) or {}
 			log.info(
 				"lastItemAnnouncer L: obj role=%r ia2tag=%r isDl=%r"
-				% (_r, _a.get("tag", "–"), self._isDlObject(obj))
+				% (_r, _a.get("tag", "–"), self._isDlObject(obj)),
 			)
 		except Exception as _e:
 			log.info("lastItemAnnouncer L: obj log err %r" % _e)
@@ -1909,7 +1947,13 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					if isLast:
 						self._lastDlAnnouncedPairDT = firstDT
 					self._speakDlPair(
-						firstDT, ddObj, dl, idx, total, isLast, prefixCountMsg=_dlListAnnouncement(cnt)
+						firstDT,
+						ddObj,
+						dl,
+						idx,
+						total,
+						isLast,
+						prefixCountMsg=_dlListAnnouncement(cnt),
 					)
 				else:
 					self._announceDlElement("dt", firstDT, prefixCountMsg=_dlListAnnouncement(cnt))
@@ -2321,7 +2365,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		quietReason = getattr(controlTypes.OutputReason, "QUERY", None)
 		if quietReason is None:
 			quietReason = getattr(
-				controlTypes.OutputReason, "MESSAGE", getattr(controlTypes.OutputReason, "CARET")
+				controlTypes.OutputReason,
+				"MESSAGE",
+				getattr(controlTypes.OutputReason, "CARET"),
 			)
 
 		focus = api.getFocusObject()
@@ -2358,7 +2404,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			'content; if applicable, the "last item" indication and the '
 			"nesting level (when level announcement is configured) are "
 			"each placed before or after according to their own "
-			"announcement position settings"
+			"announcement position settings",
 		),
 		category=_("Last Item Announcer"),
 	)
@@ -2430,7 +2476,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			"format, together with the nesting level if level announcement "
 			"is configured (placed before or after the position according "
 			"to the level announcement position setting), without reading "
-			"the item content"
+			"the item content",
 		),
 		category=_("Last Item Announcer"),
 	)
@@ -2553,7 +2599,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# nebo na další termín/definici (příp. celý pár - dle nastavení dlWholePairMode)
 		description=_(
 			"Moves to the next list item, or the next term/definition (or "
-			"whole pair, depending on settings) inside a definition list"
+			"whole pair, depending on settings) inside a definition list",
 		),
 		gesture="kb:i",
 	)
@@ -2570,7 +2616,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		description=_(
 			"Moves to the previous list item, or the previous "
 			"term/definition (or whole pair, depending on settings) "
-			"inside a definition list"
+			"inside a definition list",
 		),
 		gesture="kb:shift+i",
 	)
@@ -2584,7 +2630,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@script(
 		# Translators: popis skriptu pro přesun na následující seznam (opravuje počet pro dl)
 		description=_(
-			"Moves to the next list, announcing definition lists with their number of term/definition pairs"
+			"Moves to the next list, announcing definition lists with their number of term/definition pairs",
 		),
 		gesture="kb:l",
 	)
@@ -2599,7 +2645,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# Translators: popis skriptu pro přesun na předchozí seznam (opravuje počet pro dl)
 		description=_(
 			"Moves to the previous list, announcing definition lists with their "
-			"number of term/definition pairs"
+			"number of term/definition pairs",
 		),
 		gesture="kb:shift+l",
 	)

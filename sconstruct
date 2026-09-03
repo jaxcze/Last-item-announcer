@@ -95,7 +95,8 @@ for dir in langDirs:
 	moByLang[dir.name] = moFile
 	env.Depends(moTarget, poFile)
 	translatedManifest = env.NVDATranslatedManifest(
-		dir.File("manifest.ini"), [moFile, "manifest-translated.ini.tpl"]
+		dir.File("manifest.ini"),
+		[moFile, "manifest-translated.ini.tpl"],
 	)
 	env.Depends(translatedManifest, ["buildVars.py"])
 	env.Depends(addon, [translatedManifest, moTarget])

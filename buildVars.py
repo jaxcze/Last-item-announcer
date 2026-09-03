@@ -24,7 +24,7 @@ addon_info = AddonInfo(
 		"Announces the last item in HTML lists (ul/ol/dl). Provides configurable position info; "
 		"item-number counting and nesting-level announcements. Full support for definition lists "
 		"(a.k.a. description lists): I/Shift+I pair navigation; term/definition labels; item-count "
-		"correction. Works in browse mode (web) and in applications."
+		"correction. Works in browse mode (web) and in applications.",
 	),
 	# version
 	addon_version="2.0.0",
@@ -34,7 +34,7 @@ addon_info = AddonInfo(
 		"Full support for definition lists (dl/dt/dd): dedicated I/Shift+I and L/Shift+L pair-aware "
 		"navigation, spoken term/definition labels, and correct pair counts, alongside the existing "
 		"last-item alert, position counting, and nesting-level announcements for ul/ol. "
-		"See CHANGES.md in the repository for the full list of changes."
+		"See CHANGES.md in the repository for the full list of changes.",
 	),
 	# Author(s)
 	addon_author="Jan Balák <honza.balak@gmail.com>",
