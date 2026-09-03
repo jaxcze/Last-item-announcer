@@ -5,7 +5,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [2.0.0] – 2026-08-29
 
 ### Added
 - **I/Shift+I can now read term/definition pairs individually instead of always together**, and L/Shift+L's list-entry announcement matches. New setting (and matching "Toggle whole-pair reading on I/Shift+I" quick-access command): when unchecked (the new default), I/Shift+I move to the next/previous term or definition individually, announcing just that one element ("Term: X", then "definition: Y" on the next press) — the same granularity as plain native list-item navigation — and entering a definition list with L/Shift+L likewise announces only the first/last term (not the whole pair). When checked, both keep the previous whole-pair behaviour. Either way, the beep/"last item" indication still fires on reaching the last term, and plain arrow-key navigation is unaffected.
