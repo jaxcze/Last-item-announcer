@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Ansage des letzten Elements</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 52em; margin: 1.5em auto; padding: 0 1em; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: .3em; }
+    h2 { border-bottom: 1px solid #ccc; padding-bottom: .2em; margin-top: 2em; }
+    h3 { margin-top: 1.5em; }
+    table { border-collapse: collapse; width: 100%; margin: .75em 0 1em; }
+    th, td { border: 1px solid #bbb; padding: .45em .75em; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; font-weight: bold; }
+    code { background: #f4f4f4; padding: .1em .35em; border-radius: 3px; font-size: .95em; }
+    .note { border-left: 4px solid #0066cc; padding: .5em .75em; background: #f0f5ff; margin: 1em 0; }
+    ul li, ol li { margin-bottom: .25em; }
+  </style>
+</head>
+<body>
+
+<h1>Ansage des letzten Elements</h1>
+<p><strong>Version 2.0.0</strong> &mdash; NVDA-Erweiterung &mdash; Autor: Jan Balák &mdash; Lizenz: GPL v2</p>
+
+<h2>Beschreibung</h2>
+<p>Die Ansage des letzten Elements verbessert die Navigation in HTML-Listen (<code>ul</code>, <code>ol</code>) um Informationen, die NVDA standardmäßig nicht ansagt:</p>
+<ul>
+  <li><strong>Listenende-Meldung</strong> &mdash; kündigt per Sprache und/oder Signalton an, wenn das letzte Listenelement erreicht wird.</li>
+  <li><strong>Positionszählung</strong> &mdash; zeigt die aktuelle Position an, z.&nbsp;B. &bdquo;Element 3 von 7&ldquo;.</li>
+  <li><strong>Verschachtelungstiefe</strong> &mdash; gibt die Tiefe verschachtelter Listen an, wenn sich die Ebene ändert.</li>
+  <li><strong>Sprungbefehle</strong> &mdash; Tastenkürzel zum direkten Wechsel zum ersten oder letzten Element der aktuellen Liste.</li>
+  <li><strong>Unterstützung für Definitionslisten</strong> &mdash; Begriff/Definition-Paare in HTML-Definitionslisten (<code>dl</code>/<code>dt</code>/<code>dd</code>) erhalten eigene I/Shift+I- und L/Shift+L-Navigation, mit gesprochenen &bdquo;Begriff:&ldquo;/&bdquo;Definition&ldquo;-Kennzeichnungen und korrekter Paaranzahl.</li>
+</ul>
+<p>Die Erweiterung funktioniert sowohl im <strong>Lesemodus</strong> (Webseiten) als auch im <strong>Fokusmodus</strong> (Anwendungslistenfelder).</p>
+
+<h2>Installation</h2>
+<ol>
+  <li>Lade die Erweiterungsdatei herunter: <code>lastItemAnnouncer-2.0.0.nvda-addon</code></li>
+  <li>Öffne sie mit NVDA: Doppelklick oder Eingabe im Windows-Explorer.</li>
+  <li>Bestätige die Installation im angezeigten Dialogfeld.</li>
+  <li>Starte NVDA neu, wenn du dazu aufgefordert wirst.</li>
+</ol>
+
+<h2>Einstellungen</h2>
+<p>Öffne: <strong>NVDA-Menü &rarr; Einstellungen &rarr; Einstellungen &rarr; Ansage des letzten Elements</strong></p>
+
+<h3>Allgemein</h3>
+<table>
+  <tr><th>Einstellung</th><th>Beschreibung</th></tr>
+  <tr><td>Ansage des letzten Elements aktivieren</td><td>Haupt-Ein/Aus-Schalter der gesamten Erweiterung.</td></tr>
+  <tr><td>Letztes Element automatisch ansagen</td><td>Wenn deaktiviert, werden automatische Ansagen unterdrückt; Tastenkürzel funktionieren weiterhin.</td></tr>
+  <tr><td>In Anwendungen ansagen (Fokusmodus)</td><td>Aktiviert Ansagen in Anwendungslistenfeldern.</td></tr>
+  <tr><td>Im Web ansagen (Lesemodus)</td><td>Aktiviert Ansagen auf Webseiten im Lesemodus.</td></tr>
+</table>
+
+<h3>Ansage des letzten Elements</h3>
+<table>
+  <tr><th>Einstellung</th><th>Beschreibung</th></tr>
+  <tr><td>Ansagemodus</td>
+      <td><em>Nur Sprache</em>;<br><em>Nur Signalton</em>;<br><em>Sprache und Signalton</em>.</td></tr>
+  <tr><td>Ansageformat</td>
+      <td><em>Letztes Element</em>;<br>
+          <em>Element X von Y</em> &mdash; z.&nbsp;B. &bdquo;Element 5 von 5&ldquo;;<br>
+          <em>X/Y</em>;<br>
+          <em>X. von Y</em>;<br>
+          <em>Benutzerdefiniert</em>.</td></tr>
+  <tr><td>Benutzerdefinierter Text</td>
+      <td>Platzhalter: <code>%a</code> oder <code>{index}</code> = aktuelle Nummer; <code>%s</code> oder <code>{total}</code> = Gesamtanzahl.</td></tr>
+  <tr><td>Wann ansagen</td>
+      <td><em>Am Anfang</em> &mdash; vor dem Elementtext;<br><em>Am Ende</em> &mdash; danach.</td></tr>
+  <tr><td>Signaltonfrequenz (Hz)</td><td>200&ndash;4000 Hz, Standard: 880 Hz.</td></tr>
+  <tr><td>Signaltondauer (ms)</td><td>20&ndash;1000 ms, Standard: 80 ms.</td></tr>
+  <tr><td>Signalton testen</td><td>Spielt einen Probeton mit den aktuellen Einstellungen ab.</td></tr>
+</table>
+
+<h3>Positionszählung</h3>
+<table>
+  <tr><th>Einstellung</th><th>Beschreibung</th></tr>
+  <tr><td>Position zählen in</td>
+      <td><em>Aus</em>; <em>Nur ungeordnete Listen (ul)</em>; <em>Nur geordnete Listen (ol)</em>; <em>Beide Listentypen</em>.</td></tr>
+  <tr><td>Wann die Zählung ansagen</td><td>Vor oder nach dem Elementtext.</td></tr>
+</table>
+
+<h3>Verschachtelungstiefe</h3>
+<table>
+  <tr><th>Einstellung</th><th>Beschreibung</th></tr>
+  <tr><td>Verschachtelungstiefe ansagen</td>
+      <td><em>Aus</em>; <em>Alle verschachtelten Ebenen (über 1)</em>; <em>Ab einer bestimmten Ebene</em>.</td></tr>
+  <tr><td>Ab Ebene ansagen</td><td>Mindestiefe für die Ansage (1&ndash;20).</td></tr>
+  <tr><td>Wann die Tiefe ansagen</td><td>Vor oder nach dem Elementtext.</td></tr>
+</table>
+
+<h3>Definitionslisten (<code>dl</code>, auch Beschreibungslisten)</h3>
+<p>HTML-Definitionslisten (Begriff/Definition-Paare, <code>dt</code>/<code>dd</code>) haben eine eigene Unterstützung, getrennt von den obigen Einstellungen für einfache <code>ul</code>/<code>ol</code>.</p>
+<table>
+  <tr><th>Einstellung</th><th>Beschreibung</th></tr>
+  <tr><td>Begriffs-/Definitionskennzeichnungen und paarbewusste Navigation (Tasten I, L)</td>
+      <td>Ist aktiviert (Standard), wird jeder Begriff (<code>dt</code>) und jede Definition (<code>dd</code>) mit einer &bdquo;Begriff:&ldquo;/&bdquo;Definition&ldquo;-Kennzeichnung angesagt, und I/Shift+I sowie L/Shift+L erkennen Begriff/Definition-Paare, statt die Liste als flache Abfolge zu behandeln. Ist deaktiviert, werden Definitionslisten wie jede andere Liste angesagt, ohne zusätzliche Kennzeichnungen, und I/L navigieren wie gewohnt zeilenweise.</td></tr>
+  <tr><td>Ganze Begriff/Definition-Paare zusammen auf I/Shift+I lesen</td>
+      <td>Ist deaktiviert (Standard), springen I/Shift+I einzeln zum nächsten/vorherigen Begriff oder zur Definition. Ist aktiviert, springen I/Shift+I jeweils ein ganzes Paar weiter. Auch umschaltbar über den Schnellbefehl &bdquo;Ganze Paare bei I/Shift+I umschalten&ldquo; unten.</td></tr>
+  <tr><td>Ansage für Begriff (<code>dt</code>) / Ansage für Definition (<code>dd</code>)</td>
+      <td>Die vor jedem Begriff/jeder Definition gesprochene Kennzeichnung. Leer lassen für den standardmäßigen, lokalisierten Text &bdquo;Begriff:&ldquo;/&bdquo;Definition&ldquo;.</td></tr>
+  <tr><td>Trennzeichen zwischen Begriff und Definition</td>
+      <td>Wird eingefügt, wenn Begriff und Definition zusammen als eine Nachricht angesagt werden. Für eine längere Pause zusätzliche Satzzeichen verwenden (z.&nbsp;B. <code>, , </code>) &mdash; einfache Leerzeichen funktionieren nicht als Pause.</td></tr>
+</table>
+
+<h2>Tastenkürzel</h2>
+<p><strong>I</strong>, <strong>Shift+I</strong>, <strong>L</strong> und <strong>Shift+L</strong> sind im Lesemodus standardmäßig zugewiesen (wie NVDAs eigene Schnellnavigationstasten, z.&nbsp;B. H für Überschriften) &mdash; sie springen zum nächsten/vorherigen Listenelement, oder zum nächsten/vorherigen Begriff/Definition in einer Definitionsliste. Außerhalb des Lesemodus, oder wenn die Erweiterung (bzw. nur ihre Definitionslisten-Unterstützung) deaktiviert ist, verhalten sie sich wie das native NVDA-Verhalten für dieselbe Taste.</p>
+<p>Alle anderen Befehle unten haben kein Standard-Tastenkürzel. Weise sie zu unter:<br>
+<strong>NVDA-Menü &rarr; Einstellungen &rarr; Eingaben &rarr; Ansage des letzten Elements</strong></p>
+<table>
+  <tr><th>Befehl</th><th>Beschreibung</th></tr>
+  <tr><td>Springt zum nächsten Listenelement oder zum nächsten Begriff/zur nächsten Definition (bzw. ganzen Paar) <em>(Standard: I)</em></td>
+      <td>Native Schnellnavigationstaste des Lesemodus, erweitert um Paarerkennung in Definitionslisten.</td></tr>
+  <tr><td>Springt zum vorherigen Listenelement bzw. Begriff/Definition <em>(Standard: Shift+I)</em></td>
+      <td>Wie oben, in umgekehrter Richtung.</td></tr>
+  <tr><td>Springt zur nächsten Liste, Definitionslisten mit korrekter Paaranzahl <em>(Standard: L)</em></td>
+      <td>Native Schnellnavigationstaste, korrigiert, damit sie bei <code>dl</code> die tatsächliche Paaranzahl ansagt.</td></tr>
+  <tr><td>Springt zur vorherigen Liste, mit korrekter Paaranzahl <em>(Standard: Shift+L)</em></td>
+      <td>Wie oben, in umgekehrter Richtung.</td></tr>
+  <tr><td>Ganze Paare bei I/Shift+I umschalten</td>
+      <td>Schnellumschalter für die obige Einstellung &bdquo;Ganze Begriff/Definition-Paare zusammen lesen&ldquo;.</td></tr>
+  <tr><td>Position ansagen und Element lesen</td><td>Sagt die Position im gewählten Format an und liest den vollständigen Elementinhalt vor. Falls zutreffend, werden außerdem der Hinweis &bdquo;letztes Element&ldquo; und die Verschachtelungstiefe ergänzt &mdash; jeweils unabhängig voneinander gemäß ihrer eigenen Einstellung zur Position (&bdquo;Wann das letzte Element ansagen&ldquo; / &bdquo;Wann die Tiefe ansagen&ldquo;): bei &bdquo;Am Anfang&ldquo; wird vor dem Vorlesen des Inhalts angesagt, bei &bdquo;Am Ende&ldquo; erst nach dem vollständigen Vorlesen des Elements.</td></tr>
+  <tr><td>Nur Positionsnummer ansagen</td><td>Sagt die Verschachtelungstiefe an (unter denselben Bedingungen wie oben) und die Positionsnummer (z.&nbsp;B. &bdquo;3 von 7&ldquo;), in der durch &bdquo;Wann die Tiefe ansagen&ldquo; festgelegten Reihenfolge (vor oder nach der Position). Der Elementinhalt wird nicht vorgelesen.</td></tr>
+  <tr><td>Zum ersten Element der aktuellen Liste springen</td><td>Bewegt den Fokus auf das erste Element.</td></tr>
+  <tr><td>Zum letzten Element der aktuellen Liste springen</td><td>Bewegt den Fokus auf das letzte Element.</td></tr>
+  <tr><td>Ansage des letzten Elements ein-/ausschalten</td><td>Schaltet die gesamte Erweiterung um.</td></tr>
+  <tr><td>Positionszählung ein-/ausschalten</td><td>Wechselt zwischen <em>Beide Listentypen</em> und <em>Aus</em>.</td></tr>
+  <tr><td>Verschachtelungstiefe der aktuellen Liste ansagen</td><td>Gibt die aktuelle Verschachtelungstiefe aus.</td></tr>
+  <tr><td>Tiefenansage ein-/ausschalten</td><td>Wechselt zwischen <em>Alle Ebenen</em> und <em>Aus</em>.</td></tr>
+</table>
+
+<div class="note">
+<p><strong>Beispiel:</strong> Ist <em>Verschachtelungstiefe ansagen</em> auf &bdquo;Ab einer bestimmten Ebene&ldquo; mit Schwellenwert 3 eingestellt, melden die Befehle &bdquo;Position ansagen und Element lesen&ldquo; / &bdquo;Nur Positionsnummer ansagen&ldquo; auf Ebene 1 und 2 wie bisher nur die Position (z.&nbsp;B. &bdquo;Element 1 von 2&ldquo;). Ab Ebene 3 wird die Ebene ebenfalls angesagt, z.&nbsp;B. &bdquo;Ebene 3, Element 1 von 2&ldquo;. Wo die Ebene angesagt wird (vor der Position oder erst nach dem vollständigen Vorlesen des Elements), bestimmt die Einstellung &bdquo;Wann die Tiefe ansagen&ldquo; &mdash; bei &bdquo;Am Ende&ldquo; sagt der Befehl &bdquo;Position ansagen und Element lesen&ldquo; die Ebene erst nach dem vollständigen Element an. Ist die Tiefenansage deaktiviert, wird die Ebene nie hinzugefügt.</p>
+</div>
+
+<h2>Versionshistorie</h2>
+<h3>Version 2.0.0</h3>
+<ul>
+  <li>Volle Unterstützung für Definitionslisten (<code>dl</code>/<code>dt</code>/<code>dd</code>) hinzugefügt: eigene paarbewusste Navigation mit I/Shift+I und L/Shift+L, gesprochene Begriffs-/Definitionskennzeichnungen, korrekte Paaranzahl, und eine neue Einstellung/Schnellbefehl zum einzelnen oder gemeinsamen Lesen der Paare.</li>
+  <li>Umbenannt von &bdquo;Listenende-Ansager&ldquo; in &bdquo;Ansage des letzten Elements&ldquo;, entsprechend dem tatsächlichen Namen. Ist die alte Erweiterung noch unter dem vorherigen Namen installiert, erkennt diese Version das beim Start und bittet um Deinstallation &mdash; die Einstellungen werden automatisch übernommen.</li>
+  <li>Mindest-NVDA-Version von 2025.3 auf 2022.1 gesenkt.</li>
+  <li>Mehrere Fehler bei der Ansage des letzten Elements, der Positionszählung und den Schnellumschaltern behoben. Vollständige Liste in <a href="https://github.com/jaxcze/Last-item-announcer/blob/main/CHANGES.md">CHANGES.md</a>.</li>
+</ul>
+<h3>Version 1.1.1</h3>
+<ul>
+  <li>Die Befehle &bdquo;Position ansagen und Element lesen&ldquo; und &bdquo;Nur Positionsnummer ansagen&ldquo; sagen nun auch die Verschachtelungstiefe an &mdash; wenn die Tiefenansage aktiviert ist und die aktuelle Ebene den eingestellten Schwellenwert erreicht. Auf niedrigeren Ebenen (unter dem Schwellenwert) verhalten sie sich wie zuvor.</li>
+  <li>Die Platzierung der Ebene bei diesen beiden Befehlen (vor der Position / nach dem Vorlesen des Elementinhalts) berücksichtigt nun korrekt die Einstellung &bdquo;Wann die Tiefe ansagen&ldquo;. Zuvor wurde die Ebene unabhängig von dieser Einstellung immer zuerst angesagt.</li>
+  <li>Der Hinweis &bdquo;letztes Element&ldquo; beim Befehl &bdquo;Position ansagen und Element lesen&ldquo; berücksichtigt nun die Einstellung &bdquo;Wann das letzte Element ansagen&ldquo; &mdash; bei &bdquo;Am Ende&ldquo; wird er erst nach dem vollständigen Vorlesen des Elements angesagt. Zuvor wurde er unabhängig von dieser Einstellung immer am Anfang angesagt.</li>
+</ul>
+<h3>Version 1.1.0</h3>
+<ul>
+  <li>Positionszählung für jedes Listenelement hinzugefügt.</li>
+  <li>Ansage der Verschachtelungstiefe mit konfigurierbarem Schwellenwert.</li>
+  <li>Neue Formate: <em>X/Y</em>, <em>X. von Y</em>, <em>Benutzerdefiniert</em>.</li>
+  <li>Jeder Ansagetyp kann unabhängig vor oder nach dem Elementtext platziert werden.</li>
+  <li>Neue Tastenbefehle (Sprung, nur Nummer, Zählung umschalten, Tiefe ansagen/umschalten).</li>
+  <li>Getrennte Schalter für Lese- und Fokusmodus.</li>
+</ul>
+<h3>Version 1.0.0</h3>
+<ul>
+  <li>Erstveröffentlichung mit automatischer Listenende-Erkennung per Sprache und Signalton.</li>
+</ul>
+
+<h2>Kompatibilität</h2>
+<p>Mindest-NVDA-Version: <strong>2022.1.0</strong> &mdash; Zuletzt getestet mit NVDA: <strong>2026.1.1</strong></p>
+
+<h2>Lizenz</h2>
+<p><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GNU General Public License, Version 2</a></p>
+<p>Quellcode: <a href="https://github.com/jaxcze/Last-item-announcer">https://github.com/jaxcze/Last-item-announcer</a><br>
+Webseite: <a href="https://nvda-addons.janbalak.name/en">https://nvda-addons.janbalak.name/en</a><br>
+E-Mail: <a href="mailto:honza.balak@gmail.com">honza.balak@gmail.com</a></p>
+
+</body>
+</html>

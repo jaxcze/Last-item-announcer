@@ -2,7 +2,7 @@
 
 **Version:** 2.0.0 &nbsp;|&nbsp; **NVDA:** 2022.1.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
 
-An NVDA add-on that enhances navigation in HTML lists (`ul`, `ol`) by announcing information NVDA does not provide by default.
+An NVDA add-on that enhances navigation in HTML lists — `ul`, `ol`, and definition/description lists (`dl`) — by announcing information NVDA does not provide by default.
 
 ## Features
 
@@ -12,7 +12,7 @@ An NVDA add-on that enhances navigation in HTML lists (`ul`, `ol`) by announcing
 | Position counting | Shows your current position: "item 3 of 7" — for every item, not just the last |
 | Nesting level | Announces the depth of nested lists when the level changes |
 | Jump shortcuts | Keyboard commands to jump to the first or last item of the current list |
-| Definition lists | Dedicated I/Shift+I and L/Shift+L pair-aware navigation for `dl`/`dt`/`dd`, with spoken term/definition labels and correct pair counts |
+| Definition lists (a.k.a. description lists) | Dedicated I/Shift+I and L/Shift+L pair-aware navigation for `dl`/`dt`/`dd`, with spoken term/definition labels and correct pair counts |
 
 Works in **browse mode** (web pages in Firefox, Chrome, Edge…) and **focus mode** (application list controls).
 
@@ -33,7 +33,7 @@ Every other command has no default shortcut — assign them in **NVDA menu → P
 
 ## Installation
 
-1. Download `last-item-announcer-2.0.0.nvda-addon` from the [Releases](../../releases) page.
+1. Download `lastItemAnnouncer-2.0.0.nvda-addon` from the [Releases](../../releases) page.
 2. Open it with NVDA (double-click or Enter in Windows Explorer).
 3. Confirm installation and restart NVDA.
 
@@ -43,7 +43,7 @@ Or install directly from the **NVDA Add-on Store** (search for *Last Item Announ
 
 **NVDA menu → Preferences → Settings → Last Item Announcer**
 
-Full documentation (all settings and commands) is in `doc/<lang>/readme.html` inside the add-on package (opened from **NVDA menu → Help → Last Item Announcer** once installed).
+Full documentation (all settings and commands) is in `addon/doc/<lang>/readme.html` in this repository (`doc/<lang>/readme.html` inside the built add-on package, opened from **NVDA menu → Help → Last Item Announcer** once installed).
 
 ## Languages
 
@@ -58,15 +58,30 @@ Contributions for additional languages are welcome — see [CONTRIBUTING.md](CON
 
 ## Building from source
 
+This project follows the layout and build tooling of the official
+[nvaccess/addonTemplate](https://github.com/nvaccess/addonTemplate): add-on
+sources live under `addon/`, add-on metadata (name, summary, description,
+version, author…) is defined once in `buildVars.py` and expanded into
+`addon/manifest.ini` (and a translated `manifest.ini` per language) at build
+time — `manifest.ini` itself is a generated file and is not committed.
+
 ```bash
 git clone https://github.com/jaxcze/Last-item-announcer.git
-cd Last-item-announcer/source
+cd Last-item-announcer
 
-# Build the .nvda-addon package by zipping the source/ directory's own
-# contents (manifest.ini must sit at the root of the zip, not under source/):
-zip -r ../last-item-announcer-2.0.0.nvda-addon \
-    manifest.ini doc/ globalPlugins/ locale/
+# Requires Python 3.10+, SCons, and gettext (msgfmt/xgettext) on PATH.
+# Install build/lint tooling with uv (see pyproject.toml), or just:
+pip install scons Markdown
+
+scons          # builds lastItemAnnouncer-<version>.nvda-addon in the repo root
+scons pot      # (optional) regenerates lastItemAnnouncer.pot for translators
+scons -c       # removes build artifacts (does not touch hand-authored docs)
 ```
+
+Note: unlike the upstream template, this add-on's `addon/doc/<lang>/readme.html`
+files are hand-authored/translated per language rather than generated from a
+single `readme.md` via the template's markdown pipeline (see the comment in
+`sconstruct`) — they are committed as regular source files.
 
 ## Troubleshooting
 

@@ -1,0 +1,486 @@
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
+"POT-Creation-Date: 2026-08-29 21:19+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Translators: výchozí popisek oznamovaný před obsahem prvku <dt> (termín)
+msgid "Term:"
+msgstr "Termín:"
+
+#. Translators: výchozí popisek oznamovaný před obsahem prvku <dd> (definice)
+msgid "definition"
+msgstr "definícia"
+
+#. Translators: výchozí oddělovač vkládaný mezi termín a popisek „definice"
+#. v souhrnném oznámení (např. „Termín: X, definice Y") u I/Shift+I a
+#. L/Shift+L
+msgid ", "
+msgstr ", "
+
+#, python-format
+msgid "Definition list with %s item"
+msgid_plural "Definition list with %s items"
+msgstr[0] "Definičný zoznam s %s položkou"
+msgstr[1] "Definičný zoznam s %s položkami"
+
+#, python-format
+msgid "Definition list with %s items"
+msgstr "Definičný zoznam s %s položkami"
+
+#. Translators: Titulek panelu nastavení
+#. Translators: Kategorie v dialogu Klávesové zkratky
+#. Translators: titulek dialogu s upozorněním na starou verzi doplňku
+#. Add-on summary/title, usually the user visible name of the add-on
+#. Translators: Summary/title for this add-on
+#. to be shown on installation and add-on information found in add-on store
+msgid "Last Item Announcer"
+msgstr "Ohlasovanie poslednej položky"
+
+msgid "At the start (before the item)"
+msgstr "Na začiatku (pred položkou)"
+
+msgid "At the end (after the item)"
+msgstr "Na konci (po položke)"
+
+msgid "&Enable Last Item Announcer"
+msgstr "&Aktivovať ohlasovanie poslednej položky"
+
+msgid "&Automatically announce the last item"
+msgstr "&Automaticky oznamovať poslednú položku"
+
+msgid "Announce in &applications (focus mode)"
+msgstr "Oznamovať v &aplikáciách (režim fokusu)"
+
+msgid "Announce on the &web (browse mode)"
+msgstr "Oznamovať na &webe (prehliadací režim)"
+
+#. ── Skupina: Oznámení poslední položky ────────────────────────────────
+msgid "Last item"
+msgstr "Posledná položka"
+
+msgid "Speech only"
+msgstr "Iba reč"
+
+msgid "Beep only"
+msgstr "Iba pípnutie"
+
+msgid "Speech and beep"
+msgstr "Reč aj pípnutie"
+
+msgid "Last item announcement &mode:"
+msgstr "Re&žim oznamovania poslednej položky:"
+
+msgid "item X of Y"
+msgstr "položka X z Y"
+
+msgid "X/Y"
+msgstr "X/Y"
+
+msgid "X. of Y"
+msgstr "X. z Y"
+
+msgid "Custom"
+msgstr "Vlastné"
+
+msgid "Last item announcement &format:"
+msgstr "&Formát oznámenia poslednej položky:"
+
+msgid "When to announce the &last item:"
+msgstr "Kedy oznámiť poslednú &položku:"
+
+msgid "Beep &frequency (Hz):"
+msgstr "&Frekvencia pípnutia (Hz):"
+
+msgid "Beep &duration (ms):"
+msgstr "&Dĺžka pípnutia (ms):"
+
+msgid "&Test beep"
+msgstr "&Test pípnutia"
+
+#. ── Skupina: Počítání pořadí položek ──────────────────────────────────
+msgid "Position &counting"
+msgstr "Počítanie &poradia položiek"
+
+#. Vnořený fieldset "Počítat v:"
+msgid "Count item &position in:"
+msgstr "Počítať &poradie položiek v:"
+
+msgid "&Unordered lists (ul)"
+msgstr "&Nečíslované zoznamy (ul)"
+
+msgid "&Ordered lists (ol)"
+msgstr "Čí&slované zoznamy (ol)"
+
+msgid "Definition &lists (dl)"
+msgstr "Definičné &zoznamy (dl)"
+
+msgid "Format and timing below apply to the list types checked above:"
+msgstr ""
+"Formát a časovanie nižšie platia pre typy zoznamov začiarknuté vyššie:"
+
+msgid "Count &format:"
+msgstr "&Formát poradia:"
+
+msgid "&Custom phrase:"
+msgstr "&Vlastná fráza:"
+
+#, python-brace-format
+msgid ""
+"Placeholders: %a or {index} = current item number, %s or {total} = total "
+"number of items. Example: %a/%s or {index} of {total}"
+msgstr ""
+"Zástupné premenné: %a alebo {index} = číslo aktuálnej položky, %s alebo "
+"{total} = celkový počet položiek. Príklad: %a/%s alebo {index} z {total}"
+
+msgid "When to announce the &count:"
+msgstr "Kedy oznámiť &poradie:"
+
+msgid "Off"
+msgstr "Vypnuté"
+
+msgid "All nested levels (above 1)"
+msgstr "Všetky vnorené úrovne (nad 1)"
+
+msgid "From a chosen level"
+msgstr "Od zvolenej úrovne"
+
+msgid "Announce nesting &level:"
+msgstr "Oznamovať úroveň &vnorenia:"
+
+msgid "Announce from le&vel:"
+msgstr "Oznamovať od &úrovne:"
+
+msgid "When to announce the le&vel:"
+msgstr "Kedy oznámiť úro&veň:"
+
+#. ── Sekce: Definiční seznamy ──────────────────────────────────────────
+msgid "Definition lists (<dl>)"
+msgstr "Definičné zoznamy (<dl>)"
+
+msgid ""
+"&Term/definition labels and pair-aware navigation (I, L keys): announces "
+"each term (<dt>) and definition (<dd>) with a label, and makes I/Shift+I and"
+" L/Shift+L aware of term/definition pairs instead of treating them as one "
+"flat list"
+msgstr ""
+"Popisky &termín/definícia a navigácia citlivá na páry (klávesy I, L): "
+"oznamuje každý termín (<dt>) a definíciu (<dd>) s popiskom a robí z "
+"I/Shift+I a L/Shift+L klávesy, ktoré rozumejú párom termín/definícia "
+"namiesto toho, aby ich brali ako jeden plochý zoznam"
+
+msgid ""
+"The term/definition labels are configurable below. When unchecked, "
+"definition lists are announced like any other list, with no extra labels, "
+"and I/L navigate line by line as usual."
+msgstr ""
+"Popisky termín/definícia možno nastaviť nižšie. Ak nie je začiarknuté, "
+"definičné zoznamy sa oznamujú ako každý iný zoznam, bez dodatočných "
+"popiskov, a I/L navigujú po jednotlivých položkách ako zvyčajne."
+
+msgid ""
+"&Read whole term/definition pairs together on I/Shift+I (instead of one at a"
+" time)"
+msgstr ""
+"Čí&tať celé páry termín/definícia naraz na I/Shift+I (namiesto po jednej "
+"položke)"
+
+msgid ""
+"When unchecked (default), I/Shift+I move to the next/previous term or "
+"definition individually, announcing just that one element - e.g. first press"
+" \"Term: X\", next press \"definition: Y\" - and L/Shift+L likewise "
+"announces only the first/last term when entering a definition list. When "
+"checked, I/Shift+I move to the next/previous whole pair instead, announcing "
+"the term and its definition together in one message, and L/Shift+L announces"
+" the whole first/last pair when entering a definition list. Either way, the "
+"beep or \"last item\" indication fires when reaching the last term, and "
+"plain arrow-key navigation is not affected by this setting. This can also be"
+" switched at any time with the \"Toggle whole-pair reading on I/Shift+I\" "
+"command, assignable in Input Gestures."
+msgstr ""
+"Ak nie je začiarknuté (predvolené), I/Shift+I sa presúvajú na "
+"ďalší/predchádzajúci termín alebo definíciu jednotlivo a ohlásia len tento "
+"jeden prvok - napr. prvý stlak „Termín: X“, ďalší stlak „definícia: Y“ - a "
+"L/Shift+L obdobne pri vstupe do definičného zoznamu ohlási len prvý/posledný"
+" termín. Ak je začiarknuté, I/Shift+I sa namiesto toho presúvajú na "
+"ďalší/predchádzajúci celý pár a ohlásia termín aj jeho definíciu spoločne "
+"jednou správou, a L/Shift+L pri vstupe do definičného zoznamu ohlási celý "
+"prvý/posledný pár. V oboch prípadoch sa pípnutie alebo označenie „posledná "
+"položka“ ozve pri dosiahnutí posledného termínu a bežná navigácia šípkami "
+"týmto nastavením ovplyvnená nie je. Prepnúť to možno aj kedykoľvek príkazom "
+"„Prepnúť čítanie celého páru na I/Shift+I“, priraditeľným v Klávesových "
+"skratkách."
+
+msgid "Announcement for &term (<dt>):"
+msgstr "Oznámenie pre &termín (<dt>):"
+
+msgid "Announcement for &definition (<dd>):"
+msgstr "Oznámenie pre &definíciu (<dd>):"
+
+msgid ""
+"Separator between term and de&finition (e.g. \", \" or \"... \" for a longer"
+" pause):"
+msgstr ""
+"Oddeľovač medzi termínom a de&finíciou (napr. „, “ alebo „... “ pre dlhšiu "
+"pauzu):"
+
+msgid ""
+"Leave the field empty to use the default, localised separator. For a longer "
+"pause between term and definition, use extra punctuation, e.g. \", , \" or "
+"\"... \" (not plain spaces: spaces carry no pause duration in synthesized "
+"speech and get collapsed away, however many you add). This separator is only"
+" used when the term and definition are announced together as one message "
+"(the next/previous term/definition pair commands, the next/previous list "
+"commands, and jumping to the first/last item); it does not apply to plain "
+"arrow-key line-by-line navigation. Some speech synthesizers (e.g. RH Voice) "
+"produce a burst of noise instead of silence when a genuine pause/break is "
+"inserted into speech, because they mishandle very short or empty audio "
+"segments; punctuation avoids this since it goes through the synthesizer's "
+"normal, safe pause handling instead of raw inserted silence."
+msgstr ""
+"Pole ponechajte prázdne pre predvolený, lokalizovaný oddeľovač. Pre dlhšiu "
+"pauzu medzi termínom a definíciou použite ďalšiu interpunkciu, napr. „, , “ "
+"alebo „... “ (nie obyčajné medzery: medzery nenesú v syntetizovanej reči "
+"žiadnu informáciu o dĺžke pauzy a bez ohľadu na ich počet sa "
+"zlúčia/zahodia). Tento oddeľovač sa použije len vtedy, keď sa termín a "
+"definícia oznamujú spoločne ako jedna správa (príkazy pre "
+"ďalší/predchádzajúci pár termín/definícia, príkazy pre ďalší/predchádzajúci "
+"zoznam a skok na prvú/poslednú položku); netýka sa bežnej navigácie šípkami "
+"po jednotlivých riadkoch. Niektoré hlasové syntetizátory (napr. RHVoice) pri"
+" vložení skutočnej pauzy/zlomu do reči vyprodukujú namiesto ticha krátky "
+"šum, pretože nesprávne spracúvajú veľmi krátke alebo prázdne zvukové úseky; "
+"interpunkcia sa tomu vyhne, pretože prechádza bežným, bezpečným spracovaním "
+"pauz syntetizátora namiesto surovo vloženého ticha."
+
+msgid ""
+"An older version of this add-on is still installed under its previous name, \"List End Announcer\". Both versions would now be active at the same time, which causes duplicate announcements and keyboard shortcut conflicts (I, Shift+I, L, Shift+L).\n"
+"\n"
+"Please open the Add-on Store, find \"List End Announcer\", and remove it - your settings have already been transferred to this new version, \"Last Item Announcer\"."
+msgstr ""
+"Staršia verzia tohto doplnku je stále nainštalovaná pod svojím predchádzajúcim názvom „List End Announcer“. Obe verzie by teraz boli aktívne súčasne, čo spôsobuje duplicitné oznámenia a konflikty klávesových skratiek (I, Shift+I, L, Shift+L).\n"
+"\n"
+"Otvorte prosím Obchod doplnkov, nájdite „List End Announcer“ a odstráňte ho — vaše nastavenia už boli prenesené do tejto novej verzie, „Last Item Announcer“."
+
+#, python-brace-format
+msgid "Level {level}"
+msgstr "Úroveň {level}"
+
+#, python-brace-format
+msgid "{index}/{total}"
+msgstr "{index}/{total}"
+
+#, python-brace-format
+msgid "{index}. of {total}"
+msgstr "{index}. z {total}"
+
+#, python-brace-format
+msgid "definition {index} of {total}"
+msgstr "definícia {index} z {total}"
+
+#, python-brace-format
+msgid "item {index} of {total}"
+msgstr "položka {index} z {total}"
+
+msgid "Last list item"
+msgstr "Posledná položka zoznamu"
+
+msgid "Not in a list"
+msgstr "Nie ste v zozname"
+
+msgid "last item"
+msgstr "posledná položka"
+
+msgid ""
+"Announce the current item's position and read the whole item: the position "
+"in the chosen format, then the entire item content; if applicable, the "
+"\"last item\" indication and the nesting level (when level announcement is "
+"configured) are each placed before or after according to their own "
+"announcement position settings"
+msgstr ""
+"Oznámiť pozíciu aktuálnej položky a prečítať celú položku: pozíciu vo "
+"zvolenom formáte, potom celý obsah položky; ak je to relevantné, označenie "
+"„posledná položka“ a úroveň vnorenia (ak je nastavené oznamovanie úrovne) sa"
+" každé umiestni pred alebo za podľa vlastného nastavenia polohy oznámenia"
+
+msgid "Last Item Announcer is disabled"
+msgstr "Ohlasovanie poslednej položky je vypnuté"
+
+msgid "Toggle Last Item Announcer on or off"
+msgstr "Zapnúť alebo vypnúť ohlasovanie poslednej položky"
+
+msgid "Last Item Announcer enabled"
+msgstr "Ohlasovanie poslednej položky zapnuté"
+
+msgid "Last Item Announcer disabled"
+msgstr "Ohlasovanie poslednej položky vypnuté"
+
+msgid "Move to the first item of the current list"
+msgstr "Prejsť na prvú položku aktuálneho zoznamu"
+
+msgid "Move to the last item of the current list"
+msgstr "Prejsť na poslednú položku aktuálneho zoznamu"
+
+msgid ""
+"Announce only the current item's position number in the chosen format, "
+"together with the nesting level if level announcement is configured (placed "
+"before or after the position according to the level announcement position "
+"setting), without reading the item content"
+msgstr ""
+"Oznámiť iba poradové číslo aktuálnej položky vo zvolenom formáte, spolu s "
+"úrovňou vnorenia, ak je nastavené oznamovanie úrovne (umiestnenou pred alebo"
+" za pozíciou podľa nastavenia polohy oznámenia úrovne), bez čítania obsahu "
+"položky"
+
+msgid "Toggle counting item position on or off"
+msgstr "Zapnúť alebo vypnúť počítanie poradia položiek"
+
+msgid "Item position counting disabled"
+msgstr "Počítanie poradia položiek vypnuté"
+
+msgid "Item position counting enabled"
+msgstr "Počítanie poradia položiek zapnuté"
+
+msgid "Announce the nesting level of the current list"
+msgstr "Oznámiť úroveň vnorenia aktuálneho zoznamu"
+
+msgid "List nesting level is not available"
+msgstr "Úroveň vnorenia zoznamu nie je dostupná"
+
+msgid "Toggle nesting level announcement on or off"
+msgstr "Zapnúť alebo vypnúť oznamovanie úrovne vnorenia"
+
+msgid "Nesting level announcement enabled"
+msgstr "Oznamovanie úrovne vnorenia zapnuté"
+
+msgid "Nesting level announcement disabled"
+msgstr "Oznamovanie úrovne vnorenia vypnuté"
+
+msgid "Toggle whole-pair reading on I/Shift+I"
+msgstr "Prepnúť čítanie celého páru na I/Shift+I"
+
+msgid "I/Shift+I now read whole term/definition pairs together"
+msgstr "I/Shift+I teraz čítajú celé páry termín/definícia naraz"
+
+msgid "I/Shift+I now read terms and definitions one at a time"
+msgstr "I/Shift+I teraz čítajú termíny a definície po jednej položke"
+
+msgid ""
+"Moves to the next list item, or the next term/definition (or whole pair, "
+"depending on settings) inside a definition list"
+msgstr ""
+"Presunie na ďalšiu položku zoznamu, alebo na ďalší termín/definíciu "
+"(prípadne celý pár, podľa nastavenia) vnútri definičného zoznamu"
+
+msgid ""
+"Moves to the previous list item, or the previous term/definition (or whole "
+"pair, depending on settings) inside a definition list"
+msgstr ""
+"Presunie na predchádzajúcu položku zoznamu, alebo na predchádzajúci "
+"termín/definíciu (prípadne celý pár, podľa nastavenia) vnútri definičného "
+"zoznamu"
+
+msgid ""
+"Moves to the next list, announcing definition lists with their number of "
+"term/definition pairs"
+msgstr ""
+"Presunie na ďalší zoznam, pri definičných zoznamoch oznámi počet párov "
+"termín/definícia"
+
+msgid ""
+"Moves to the previous list, announcing definition lists with their number of"
+" term/definition pairs"
+msgstr ""
+"Presunie na predchádzajúci zoznam, pri definičných zoznamoch oznámi počet "
+"párov termín/definícia"
+
+msgid ""
+"Announces the last item in HTML lists (ul/ol/dl). Provides configurable "
+"position info; item-number counting and nesting-level announcements. Full "
+"support for definition lists (a.k.a. description lists): I/Shift+I pair "
+"navigation; term/definition labels; item-count correction. Works in browse "
+"mode (web) and in applications."
+msgstr ""
+"Oznamuje poslednú položku v HTML zoznamoch (ul/ol/dl). Poskytuje "
+"konfigurovateľné informácie o pozícii; počítanie poradia položiek a "
+"oznamovanie úrovne vnorenia. Plná podpora definičných zoznamov (aj popisných"
+" zoznamov): navigácia párov cez I/Shift+I; popisky termín/definícia; oprava "
+"počtu položiek. Funguje v prehliadacom režime (web) aj v aplikáciách."
+
+msgid ""
+"Full support for definition lists (dl/dt/dd): dedicated I/Shift+I and "
+"L/Shift+L pair-aware navigation, spoken term/definition labels, and correct "
+"pair counts, alongside the existing last-item alert, position counting, and "
+"nesting-level announcements for ul/ol. See CHANGES.md in the repository for "
+"the full list of changes."
+msgstr ""
+"Plná podpora definičných zoznamov (dl/dt/dd): vyhradená navigácia párov cez "
+"I/Shift+I a L/Shift+L, vyslovované popisky termín/definícia a správne počty "
+"párov, popri existujúcom upozornení na poslednú položku, počítaní poradia a "
+"oznamovaní úrovne vnorenia pre ul/ol. Úplný zoznam zmien nájdete v "
+"CHANGES.md v repozitári."
+
+#~ msgid "Both list types"
+#~ msgstr "Oba typy zoznamov"
+
+#~ msgid "Only ordered lists (ol)"
+#~ msgstr "Iba číslované zoznamy (ol)"
+
+#~ msgid "Only unordered lists (ul)"
+#~ msgstr "Iba nečíslované zoznamy (ul)"
+
+#~ msgid ", , "
+#~ msgstr ", , "
+
+#~ msgid ""
+#~ "Extra pause before the \"&definition\" label when the whole term/definition "
+#~ "pair is read together (e.g. \", , \" or \"... \"):"
+#~ msgstr ""
+#~ "Dodatočná pauza pred popiskom „&definícia“, keď sa celý pár termín/definícia"
+#~ " číta naraz (napr. „, , “ alebo „... “):"
+
+#~ msgid ""
+#~ "Leave a field empty to use the default, localised announcement. For a longer"
+#~ " pause between term and definition, add extra punctuation to the separator "
+#~ "field, e.g. \", , \" or \"... \". The extra pause field above adds a further"
+#~ " gap specifically before the \"definition\" label, only when the term and "
+#~ "definition are announced together as one message (the next/previous "
+#~ "term/definition pair commands, the next/previous list commands, and jumping "
+#~ "to the first/last item) — it does not apply to plain arrow-key line-by-line "
+#~ "navigation. Use punctuation (commas, an ellipsis) for these pauses, not "
+#~ "silence. Some speech synthesizers (e.g. RH Voice) produce a burst of noise "
+#~ "instead of silence when a genuine pause/break is inserted into speech, "
+#~ "because they mishandle very short or empty audio segments; punctuation "
+#~ "avoids this since it goes through the synthesizer's normal, safe pause "
+#~ "handling instead of raw inserted silence."
+#~ msgstr ""
+#~ "Pole ponechajte prázdne pre predvolené, lokalizované oznámenie. Pre dlhšiu "
+#~ "pauzu medzi termínom a definíciou pridajte do poľa oddeľovača ďalšiu "
+#~ "interpunkciu, napr. „, , “ alebo „... “. Pole pre dodatočnú pauzu vyššie "
+#~ "pridáva ďalšiu medzeru konkrétne pred popisok „definícia“, a to len vtedy, "
+#~ "keď sa termín a definícia oznamujú spoločne ako jedna správa (príkazy pre "
+#~ "ďalší/predchádzajúci pár termín/definícia, príkazy pre ďalší/predchádzajúci "
+#~ "zoznam a skok na prvú/poslednú položku) — netýka sa bežnej navigácie šípkami"
+#~ " po jednotlivých riadkoch. Pre tieto pauzy použite interpunkciu (čiarky, "
+#~ "výpustku), nie ticho. Niektoré hlasové syntetizátory (napr. RHVoice) pri "
+#~ "vložení skutočnej pauzy/zlomu do reči vyprodukujú namiesto ticha krátky šum,"
+#~ " pretože nesprávne spracúvajú veľmi krátke alebo prázdne zvukové úseky; "
+#~ "interpunkcia sa tomu vyhne, pretože prechádza bežným, bezpečným spracovaním "
+#~ "pauz syntetizátora namiesto surovo vloženého ticha."
+
+#~ msgid ""
+#~ "Moves to the next list item, or the next term/definition pair inside a "
+#~ "definition list"
+#~ msgstr ""
+#~ "Presunie na ďalšiu položku zoznamu, alebo na ďalší pár termín/definícia "
+#~ "vnútri definičného zoznamu"
+
+#~ msgid ""
+#~ "Moves to the previous list item, or the previous term/definition pair inside"
+#~ " a definition list"
+#~ msgstr ""
+#~ "Presunie na predchádzajúcu položku zoznamu, alebo na predchádzajúci pár "
+#~ "termín/definícia vnútri definičného zoznamu"
