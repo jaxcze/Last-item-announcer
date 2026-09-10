@@ -4,6 +4,8 @@
 
 An NVDA add-on that enhances navigation in HTML lists — `ul`, `ol`, and definition/description lists (`dl`) — by announcing information NVDA does not provide by default.
 
+Available in the **NVDA Add-on Store** (Available add-ons → search *Last Item Announcer*).
+
 ## Features
 
 | Feature | Description |
@@ -33,11 +35,19 @@ Every other command has no default shortcut — assign them in **NVDA menu → P
 
 ## Installation
 
+**Recommended — from the NVDA Add-on Store** (NVDA 2023.2 or newer):
+
+1. Open **NVDA menu → Tools → Add-on Store**.
+2. On the **Available add-ons** tab, search for *Last Item Announcer*.
+3. Select it and choose **Install**, then restart NVDA when prompted.
+
+Updates are then offered automatically by NVDA.
+
+**Manual install** (any supported NVDA version):
+
 1. Download `lastItemAnnouncer-2.0.0.nvda-addon` from the [Releases](../../releases) page.
 2. Open it with NVDA (double-click or Enter in Windows Explorer).
 3. Confirm installation and restart NVDA.
-
-Or install directly from the **NVDA Add-on Store** (search for *Last Item Announcer*).
 
 ## Settings
 
@@ -54,7 +64,7 @@ Full documentation (all settings and commands) is in `addon/doc/<lang>/readme.ht
 | German | de | Complete |
 | English | en | Complete (base language) |
 
-Contributions for additional languages are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) if available, or open an issue.
+Contributions for additional languages are welcome — open an issue or a pull request. Translatable strings live in `addon/locale/<lang>/LC_MESSAGES/nvda.po` (regenerate the template with `scons pot`); the per-language help pages are `addon/doc/<lang>/readme.html`.
 
 ## Building from source
 
