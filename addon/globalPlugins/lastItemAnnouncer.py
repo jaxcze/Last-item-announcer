@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Last Item Announcer - NVDA Add-on  v2.0.0
+# Last Item Announcer - NVDA Add-on  v2.1.0
 # Oznamuje poslední položku v HTML seznamech (ul/ol/dl), pořadí a úroveň.
 # Plná podpora HTML definičních seznamů (<dl>/<dt>/<dd>):
 #   – navigace párů termín/definice klávesou I/Shift+I a L/Shift+L,
@@ -60,6 +60,12 @@ config.conf.spec["lastItemAnnouncer"] = {
 	"lastItemPosition": "integer(default=0)",  # 0=na začátku 1=na konci
 	"beepFrequency": "integer(default=880)",
 	"beepDuration": "integer(default=80)",
+	# Typy seznamů, u kterých se poslední položka oznamuje. Výchozí True u všech
+	# zachovává chování z verzí do 2.0.x (oznamovalo se všude); vypnutí jednoho
+	# typu nijak nesouvisí s počítáním pořadí, úrovní ani definičními seznamy.
+	"lastItemUl": "boolean(default=True)",  # ul + ostatní/neurčené seznamy
+	"lastItemOl": "boolean(default=True)",
+	"lastItemDl": "boolean(default=True)",
 	# Pořadí položky
 	"countUl": "boolean(default=False)",  # počítat pořadí v ul
 	"countOl": "boolean(default=False)",  # počítat pořadí v ol
@@ -93,6 +99,17 @@ def getConf(key):
 
 def setConf(key, value):
 	config.conf["lastItemAnnouncer"][key] = value
+
+
+_LAST_ITEM_KEYS = {"ul": "lastItemUl", "ol": "lastItemOl", "dl": "lastItemDl"}
+
+
+def _lastItemOn(kind):
+	"""Má se u seznamu typu kind ("ul"/"ol"/"dl") oznámit poslední položka?
+	autoAnnounce je hlavní přepínač celé funkce, lastItem* volí typy seznamů.
+	Týká se jen oznámení poslední položky (řeč/pípnutí) - pořadí, úroveň ani
+	popisky definičních seznamů na tom nezávisí."""
+	return getConf("autoAnnounce") and getConf(_LAST_ITEM_KEYS[kind])
 
 
 # ── Výchozí texty pro definiční seznamy ──────────────────────────────────────
@@ -157,35 +174,81 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			_("At the end (after the item)"),
 		]
 
-		# ── Základní přepínače ────────────────────────────────────────────────
-		self.enabledCheckbox = helper.addItem(wx.CheckBox(self, label=_("&Enable Last Item Announcer")))
-		self.enabledCheckbox.SetValue(getConf("enabled"))
-
-		self.autoCheckbox = helper.addItem(
-			wx.CheckBox(self, label=_("&Automatically announce the last item")),
+		# ── Základní přepínače (platí pro všechny funkce doplňku) ─────────────
+		# Ovládací prvky funkcí, které jsou vypnuté nadřazeným přepínačem, se
+		# zašednou (Enable(False)) - viz _updateEnabledStates(). Hodnoty se tím
+		# nemažou, po opětovném zapnutí se vrátí přesně to, co bylo nastavené.
+		# Popisky obou přepínačů výslovně říkají "všechny funkce": český název
+		# doplňku ("Ohlašování poslední položky") je zároveň název jedné z jeho
+		# funkcí, takže dřívější "Aktivovat ohlašování poslední položky" uživatel
+		# četl jako přepínač oznamování poslední položky - a jeho vypnutím vypnul
+		# i definiční seznamy. Totéž hrozilo u "Oznamovat na webu".
+		self.enabledCheckbox = helper.addItem(
+			wx.CheckBox(self, label=_("&Enable the add-on (all features)")),
 		)
-		self.autoCheckbox.SetValue(getConf("autoAnnounce"))
+		self.enabledCheckbox.SetValue(getConf("enabled"))
+		self.enabledCheckbox.Bind(wx.EVT_CHECKBOX, self.onStateChange)
 
-		self.appsCheckbox = helper.addItem(
-			wx.CheckBox(self, label=_("Announce in &applications (focus mode)")),
+		# Pořadí v panelu (= pořadí Tab): zapnutí doplňku, pak kde doplněk
+		# pracuje (web/aplikace), pak jednotlivé funkce, každá se svým
+		# přepínačem na začátku a všemi podnastaveními hned za ním.
+
+		# ── Skupina: Kde doplněk pracuje ──────────────────────────────────────
+		# Obě volby nejsou rovnocenné a popisky to musí říct: web omezuje všechny
+		# funkce, kdežto v aplikacích (režim fokusu) doplněk dělá jen oznámení
+		# poslední položky - počítání, úroveň ani definiční seznamy tam nejsou.
+		whereBox = wx.StaticBox(self, label=_("Where the add-on works"))
+		whereSizer = wx.StaticBoxSizer(whereBox, wx.VERTICAL)
+		whereHelper = guiHelper.BoxSizerHelper(whereBox, sizer=whereSizer)
+		self.webCheckbox = whereHelper.addItem(
+			wx.CheckBox(whereBox, label=_("On the &web (browse mode, all features)")),
+		)
+		self.webCheckbox.SetValue(getConf("announceOnWeb"))
+		self.appsCheckbox = whereHelper.addItem(
+			wx.CheckBox(whereBox, label=_("In &applications (focus mode, last item announcement only)")),
 		)
 		self.appsCheckbox.SetValue(getConf("announceInApps"))
-
-		self.webCheckbox = helper.addItem(wx.CheckBox(self, label=_("Announce on the &web (browse mode)")))
-		self.webCheckbox.SetValue(getConf("announceOnWeb"))
+		helper.addItem(whereSizer)
 
 		# ── Skupina: Oznámení poslední položky ────────────────────────────────
 		lastBox = wx.StaticBox(self, label=_("Last item"))
 		lastSizer = wx.StaticBoxSizer(lastBox, wx.VERTICAL)
-		lastHelper = guiHelper.BoxSizerHelper(self, sizer=lastSizer)
+		lastHelper = guiHelper.BoxSizerHelper(lastBox, sizer=lastSizer)
 
-		modeChoices = [_("Speech only"), _("Beep only"), _("Speech and beep")]
+		# Přepínač funkce i režim v jednom seznamu (stejně jako "Vypnuto" u úrovně
+		# vnoření): položka 0 = vypnuto, 1-3 = announcementMode 0-2. Ukládá se
+		# dál do dvou původních klíčů - "Vypnuto" do autoAnnounce=False (beze
+		# změny announcementMode, takže se po zapnutí vrátí naposledy zvolený
+		# režim), jinak autoAnnounce=True + announcementMode - aby uložené
+		# nastavení z předchozích verzí platilo beze změny.
+		modeChoices = [_("Off"), _("Speech only"), _("Beep only"), _("Speech and beep")]
 		self.modeCombo = lastHelper.addLabeledControl(
-			_("Last item announcement &mode:"),
+			_("&Announce the last item:"),
 			wx.Choice,
 			choices=modeChoices,
 		)
-		self.modeCombo.SetSelection(getConf("announcementMode"))
+		self.modeCombo.SetSelection(getConf("announcementMode") + 1 if getConf("autoAnnounce") else 0)
+		self.modeCombo.Bind(wx.EVT_CHOICE, self.onStateChange)
+
+		lastTypesBox = wx.StaticBox(lastBox, label=_("Announce the last item in:"))
+		lastTypesSizer = wx.StaticBoxSizer(lastTypesBox, wx.VERTICAL)
+		lastTypesHelper = guiHelper.BoxSizerHelper(lastTypesBox, sizer=lastTypesSizer)
+		self.lastUlCheck = lastTypesHelper.addItem(
+			wx.CheckBox(lastTypesBox, label=_("Announce in unordered and other lists (ul)")),
+		)
+		self.lastUlCheck.SetValue(getConf("lastItemUl"))
+		self.lastUlCheck.Bind(wx.EVT_CHECKBOX, self.onStateChange)
+		self.lastOlCheck = lastTypesHelper.addItem(
+			wx.CheckBox(lastTypesBox, label=_("Announce in ordered lists (ol)")),
+		)
+		self.lastOlCheck.SetValue(getConf("lastItemOl"))
+		self.lastOlCheck.Bind(wx.EVT_CHECKBOX, self.onStateChange)
+		self.lastDlCheck = lastTypesHelper.addItem(
+			wx.CheckBox(lastTypesBox, label=_("Announce in definition lists (dl)")),
+		)
+		self.lastDlCheck.SetValue(getConf("lastItemDl"))
+		self.lastDlCheck.Bind(wx.EVT_CHECKBOX, self.onStateChange)
+		lastHelper.addItem(lastTypesSizer)
 
 		fmtChoices = [
 			_("Last item"),
@@ -224,7 +287,7 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			initial=getConf("beepDuration"),
 		)
 
-		self.testBtn = lastHelper.addItem(wx.Button(self, label=_("&Test beep")))
+		self.testBtn = lastHelper.addItem(wx.Button(lastBox, label=_("&Test beep")))
 		self.testBtn.Bind(wx.EVT_BUTTON, self.onTestBeep)
 
 		helper.addItem(lastSizer)
@@ -232,19 +295,25 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 		# ── Skupina: Počítání pořadí položek ──────────────────────────────────
 		cntBox = wx.StaticBox(self, label=_("Position &counting"))
 		cntSizer = wx.StaticBoxSizer(cntBox, wx.VERTICAL)
-		cntHelper = guiHelper.BoxSizerHelper(self, sizer=cntSizer)
+		cntHelper = guiHelper.BoxSizerHelper(cntBox, sizer=cntSizer)
 
 		# Vnořený fieldset "Počítat v:"
-		countBox = wx.StaticBox(self, label=_("Count item &position in:"))
+		countBox = wx.StaticBox(cntBox, label=_("Count item &position in:"))
 		countSizer = wx.StaticBoxSizer(countBox, wx.VERTICAL)
-		countHelper = guiHelper.BoxSizerHelper(self, sizer=countSizer)
-		self.countUlCheck = countHelper.addItem(wx.CheckBox(self, label=_("&Unordered lists (ul)")))
+		countHelper = guiHelper.BoxSizerHelper(countBox, sizer=countSizer)
+		self.countUlCheck = countHelper.addItem(
+			wx.CheckBox(countBox, label=_("Count in &unordered lists (ul)")),
+		)
 		self.countUlCheck.SetValue(getConf("countUl"))
 		self.countUlCheck.Bind(wx.EVT_CHECKBOX, self.onCountChange)
-		self.countOlCheck = countHelper.addItem(wx.CheckBox(self, label=_("&Ordered lists (ol)")))
+		self.countOlCheck = countHelper.addItem(
+			wx.CheckBox(countBox, label=_("Count in &ordered lists (ol)")),
+		)
 		self.countOlCheck.SetValue(getConf("countOl"))
 		self.countOlCheck.Bind(wx.EVT_CHECKBOX, self.onCountChange)
-		self.countDlCheck = countHelper.addItem(wx.CheckBox(self, label=_("Definition &lists (dl)")))
+		self.countDlCheck = countHelper.addItem(
+			wx.CheckBox(countBox, label=_("Count in definition &lists (dl)")),
+		)
 		self.countDlCheck.SetValue(getConf("countDl"))
 		self.countDlCheck.Bind(wx.EVT_CHECKBOX, self.onCountChange)
 		cntHelper.addItem(countSizer)
@@ -255,9 +324,10 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			_("X. of Y"),
 			_("Custom"),
 		]
-		cntHelper.addItem(
-			wx.StaticText(self, label=_("Format and timing below apply to the list types checked above:")),
-		)
+		# Bez vysvětlujícího textu "Formát a načasování níže platí pro typy výše":
+		# uvnitř rámečku ho NVDA četl jako popis skupiny při každém vstupu do ní
+		# (kde "níže/výše" nedává smysl), a navíc je zbytečný - formát a čas se
+		# zašednou samy, když není zaškrtnutý žádný typ seznamu.
 		self.countFmtCombo = cntHelper.addLabeledControl(
 			_("Count &format:"),
 			wx.Choice,
@@ -274,7 +344,7 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			"%s or {total} = total number of items. "
 			"Example: %a/%s or {index} of {total}",
 		)
-		self.customHelp = cntHelper.addItem(wx.StaticText(self, label=helpText))
+		self.customHelp = cntHelper.addItem(wx.StaticText(cntBox, label=helpText))
 
 		self.countPosCombo = cntHelper.addLabeledControl(
 			_("When to announce the &count:"),
@@ -285,13 +355,17 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 
 		helper.addItem(cntSizer)
 
-		# ── Úroveň vnoření ────────────────────────────────────────────────────
+		# ── Skupina: Úroveň vnoření ───────────────────────────────────────────
+		lvlBox = wx.StaticBox(self, label=_("Nesting level"))
+		lvlSizer = wx.StaticBoxSizer(lvlBox, wx.VERTICAL)
+		lvlHelper = guiHelper.BoxSizerHelper(lvlBox, sizer=lvlSizer)
+
 		levelChoices = [
 			_("Off"),
 			_("All nested levels (above 1)"),
 			_("From a chosen level"),
 		]
-		self.levelCombo = helper.addLabeledControl(
+		self.levelCombo = lvlHelper.addLabeledControl(
 			_("Announce nesting &level:"),
 			wx.Choice,
 			choices=levelChoices,
@@ -299,7 +373,7 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 		self.levelCombo.SetSelection(getConf("levelMode"))
 		self.levelCombo.Bind(wx.EVT_CHOICE, self.onLevelChange)
 
-		self.levelThreshold = helper.addLabeledControl(
+		self.levelThreshold = lvlHelper.addLabeledControl(
 			_("Announce from le&vel:"),
 			wx.SpinCtrl,
 			min=1,
@@ -307,54 +381,55 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			initial=getConf("levelThreshold"),
 		)
 
-		self.levelPosCombo = helper.addLabeledControl(
+		self.levelPosCombo = lvlHelper.addLabeledControl(
 			_("When to announce the le&vel:"),
 			wx.Choice,
 			choices=whenChoices,
 		)
 		self.levelPosCombo.SetSelection(getConf("levelPosition"))
 
+		helper.addItem(lvlSizer)
+
 		# ── Sekce: Definiční seznamy ──────────────────────────────────────────
 		dlBox = wx.StaticBox(self, label=_("Definition lists (<dl>)"))
 		dlSizer = wx.StaticBoxSizer(dlBox, wx.VERTICAL)
-		dlHelper = guiHelper.BoxSizerHelper(self, sizer=dlSizer)
+		dlHelper = guiHelper.BoxSizerHelper(dlBox, sizer=dlSizer)
 		helper.addItem(dlSizer)
 
+		# Krátký popisek, který začíná tím, co zapíná - dřív to byl celý odstavec
+		# a NVDA ho nečetl jako přepínač funkce. Vysvětlení je v textu pod ním.
 		self.defListCheckbox = dlHelper.addItem(
 			wx.CheckBox(
-				self,
-				label=_(
-					"&Term/definition labels and pair-aware navigation (I, L "
-					"keys): announces each term (<dt>) and definition (<dd>) "
-					"with a label, and makes I/Shift+I and L/Shift+L aware of "
-					"term/definition pairs instead of treating them as one "
-					"flat list",
-				),
+				dlBox,
+				label=_("&Definition list support (term/definition labels, I and L keys by pairs)"),
 			),
 		)
 		self.defListCheckbox.SetValue(getConf("defListEnabled"))
+		self.defListCheckbox.Bind(wx.EVT_CHECKBOX, self.onStateChange)
 		dlHelper.addItem(
 			wx.StaticText(
-				self,
+				dlBox,
 				label=_(
-					"The term/definition labels are configurable below. When "
-					"unchecked, definition lists are announced like any other "
-					"list, with no extra labels, and I/L navigate line by line "
-					"as usual.",
+					"When checked, each term (<dt>) and definition (<dd>) is "
+					"announced with a label, and I/Shift+I and L/Shift+L are "
+					"aware of term/definition pairs instead of treating them as "
+					"one flat list; the settings below apply. When unchecked, "
+					"definition lists are announced like any other list, with "
+					"no extra labels, and I/L navigate line by line as usual.",
 				),
 			),
 		)
 
 		self.dlWholePairCheckbox = dlHelper.addItem(
 			wx.CheckBox(
-				self,
+				dlBox,
 				label=_("&Read whole term/definition pairs together on I/Shift+I (instead of one at a time)"),
 			),
 		)
 		self.dlWholePairCheckbox.SetValue(getConf("dlWholePairMode"))
 		dlHelper.addItem(
 			wx.StaticText(
-				self,
+				dlBox,
 				label=_(
 					"When unchecked (default), I/Shift+I move to the next/previous "
 					"term or definition individually, announcing just that one "
@@ -410,22 +485,71 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 			"through the synthesizer's normal, safe pause handling "
 			"instead of raw inserted silence.",
 		)
-		dlHelper.addItem(wx.StaticText(self, label=dlHelp))
+		dlHelper.addItem(wx.StaticText(dlBox, label=dlHelp))
 
 		self._updateEnabledStates()
 
 	def _updateEnabledStates(self):
-		# Vlastní fráze viditelná pokud je Custom v lastItemFormat NEBO countFormat
-		isCustom = self.fmtCombo.GetSelection() == 4 or self.countFmtCombo.GetSelection() == 3
-		self.customCtrl.Enable(isCustom)
-		self.customHelp.Enable(isCustom)
-		countOn = self.countUlCheck.GetValue() or self.countOlCheck.GetValue() or self.countDlCheck.GetValue()
+		"""Zašedne prvky funkcí vypnutých nadřazeným přepínačem. Každá funkce
+		(poslední položka, pořadí, úroveň, definiční seznamy) závisí jen na
+		svém vlastním přepínači a na hlavním "Zapnout" - ne na sobě navzájem.
+		Zakázaný prvek ve Windows vypadne z pořadí Tab, proto musí popisek
+		nadřazeného přepínače jasně říkat, co zapíná."""
+		allOn = self.enabledCheckbox.GetValue()
+		for ctrl in (self.webCheckbox, self.modeCombo):
+			ctrl.Enable(allOn)
+
+		# Poslední položka - modeCombo: 0=vypnuto 1=řeč 2=pípnutí 3=obojí
+		mode = self.modeCombo.GetSelection()
+		lastOn = allOn and mode != 0
+		for ctrl in (self.appsCheckbox, self.lastUlCheck, self.lastOlCheck, self.lastDlCheck):
+			ctrl.Enable(lastOn)
+		lastTypesOn = lastOn and (
+			self.lastUlCheck.GetValue() or self.lastOlCheck.GetValue() or self.lastDlCheck.GetValue()
+		)
+		# Formát a "kdy oznámit" ovlivňují jen řeč, frekvence/délka jen pípnutí.
+		lastSpeechOn = lastTypesOn and mode in (1, 3)
+		for ctrl in (self.fmtCombo, self.lastPosCombo):
+			ctrl.Enable(lastSpeechOn)
+		beepOn = lastTypesOn and mode in (2, 3)
+		for ctrl in (self.freqSpin, self.durSpin, self.testBtn):
+			ctrl.Enable(beepOn)
+
+		# Pořadí
+		for ctrl in (self.countUlCheck, self.countOlCheck, self.countDlCheck):
+			ctrl.Enable(allOn)
+		countOn = allOn and (
+			self.countUlCheck.GetValue() or self.countOlCheck.GetValue() or self.countDlCheck.GetValue()
+		)
 		self.countPosCombo.Enable(countOn)
 		self.countFmtCombo.Enable(countOn)
-		fromLevel = self.levelCombo.GetSelection() == 2
-		self.levelThreshold.Enable(fromLevel)
-		levelOn = self.levelCombo.GetSelection() != 0
+
+		# Vlastní fráze - sdílená formátem poslední položky i formátem pořadí
+		isCustom = (lastSpeechOn and self.fmtCombo.GetSelection() == 4) or (
+			countOn and self.countFmtCombo.GetSelection() == 3
+		)
+		self.customCtrl.Enable(isCustom)
+		self.customHelp.Enable(isCustom)
+
+		# Úroveň vnoření
+		self.levelCombo.Enable(allOn)
+		levelOn = allOn and self.levelCombo.GetSelection() != 0
+		self.levelThreshold.Enable(levelOn and self.levelCombo.GetSelection() == 2)
 		self.levelPosCombo.Enable(levelOn)
+
+		# Definiční seznamy
+		self.defListCheckbox.Enable(allOn)
+		dlOn = allOn and self.defListCheckbox.GetValue()
+		for ctrl in (
+			self.dlWholePairCheckbox,
+			self.termTextCtrl,
+			self.definitionTextCtrl,
+			self.pairSeparatorCtrl,
+		):
+			ctrl.Enable(dlOn)
+
+	def onStateChange(self, evt):
+		self._updateEnabledStates()
 
 	def onFormatChange(self, evt):
 		self._updateEnabledStates()
@@ -444,10 +568,16 @@ class LastItemAnnouncerSettingsPanel(SettingsPanel):
 
 	def onSave(self):
 		setConf("enabled", self.enabledCheckbox.GetValue())
-		setConf("autoAnnounce", self.autoCheckbox.GetValue())
+		mode = self.modeCombo.GetSelection()
+		setConf("autoAnnounce", mode != 0)
+		if mode != 0:
+			# "Vypnuto" announcementMode nemění - po zapnutí se vrátí poslední režim.
+			setConf("announcementMode", mode - 1)
 		setConf("announceInApps", self.appsCheckbox.GetValue())
 		setConf("announceOnWeb", self.webCheckbox.GetValue())
-		setConf("announcementMode", self.modeCombo.GetSelection())
+		setConf("lastItemUl", self.lastUlCheck.GetValue())
+		setConf("lastItemOl", self.lastOlCheck.GetValue())
+		setConf("lastItemDl", self.lastDlCheck.GetValue())
 		setConf("lastItemFormat", self.fmtCombo.GetSelection())
 		setConf("lastItemPosition", self.lastPosCombo.GetSelection())
 		setConf("countUl", self.countUlCheck.GetValue())
@@ -915,7 +1045,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 								and self._lastDlAnnouncedPairDT is not None
 								and _dtObj == self._lastDlAnnouncedPairDT
 							)
-							if _isLast and not alreadyAnnounced and getConf("autoAnnounce"):
+							if _isLast and not alreadyAnnounced and _lastItemOn("dl"):
 								if _dtObj is not None:
 									self._lastDlAnnouncedPairDT = _dtObj
 								if getConf("announcementMode") in (0, 2):
@@ -959,7 +1089,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 						and self._lastDlAnnouncedPairDT is not None
 						and dtObj == self._lastDlAnnouncedPairDT
 					)
-					if isLast and not alreadyAnnounced and getConf("autoAnnounce"):
+					if isLast and not alreadyAnnounced and _lastItemOn("dl"):
 						if dtObj is not None:
 							self._lastDlAnnouncedPairDT = dtObj
 						mode = getConf("announcementMode")
@@ -1033,7 +1163,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					before.append(countMsg)
 				else:
 					after.append(countMsg)
-			if isLast and getConf("autoAnnounce"):
+			if isLast and getConf("autoAnnounce") and _lastItemOn(self._itemListKind(item)):
 				mode = getConf("announcementMode")
 				if mode in (1, 2):
 					doBeep = True
@@ -1531,7 +1661,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				parts_after.append(posMsg)
 
 		# Poslední položka (dle nastavení)
-		if isLast and getConf("autoAnnounce") and getConf("announcementMode") in (0, 2):
+		if isLast and _lastItemOn("dl") and getConf("announcementMode") in (0, 2):
 			liMsg = self._lastItemMessage(idx, total)
 			if getConf("lastItemPosition") == 0:
 				parts_before.append(liMsg)
@@ -1544,7 +1674,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# Pípnutí PŘED řečí — aby nebylo překryto TTS syntetizérem
 		# (ui.message spouští TTS asynchronně; beep spuštěný po ui.message hraje
 		#  zároveň s TTS a je překryt → voláme ho dříve)
-		if isLast and getConf("autoAnnounce") and getConf("announcementMode") in (1, 2):
+		if isLast and _lastItemOn("dl") and getConf("announcementMode") in (1, 2):
 			tones.beep(getConf("beepFrequency"), getConf("beepDuration"))
 
 		ui.message(", ".join(p for p in msg_parts if p))
@@ -1853,7 +1983,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			and self._lastDlAnnouncedPairDT is not None
 			and dtObj == self._lastDlAnnouncedPairDT
 		)
-		if isLast and not alreadyAnnounced and getConf("autoAnnounce"):
+		if isLast and not alreadyAnnounced and _lastItemOn("dl"):
 			if dtObj is not None:
 				self._lastDlAnnouncedPairDT = dtObj
 			mode = getConf("announcementMode")
@@ -2012,6 +2142,40 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			pass
 		return None
 
+	def _listKind(self, container):
+		"""Typ seznamu pro volby lastItemUl/Ol/Dl: "ol", "ul" nebo "dl".
+		Seznam bez rozpoznatelného tagu (ARIA role="list", seznamy v
+		aplikacích) spadá pod "ul" - v nastavení je to "nečíslované a ostatní
+		seznamy". Na rozdíl od _countMessage tu None neznamená automaticky dl:
+		dl se rozpozná přímo, aby vypnutí dl nevypnulo i ARIA seznamy."""
+		isOrdered = self._isOrderedList(container)
+		if isOrdered is True:
+			return "ol"
+		if isOrdered is False:
+			return "ul"
+		if container is not None and self._isDlObject(container):
+			return "dl"
+		return "ul"
+
+	def _itemListKind(self, item):
+		"""Typ seznamu, do kterého patří položka item. _getListContainer hledá
+		jen roli LIST; <dl> s rolí DEFINITIONLIST (bez podpory definičních
+		seznamů jde obecnou cestou) by tak vyšel jako "ul", proto se při
+		nenalezeném kontejneru projdou předci přímo na <dl>."""
+		container = self._getListContainer(item)
+		if container is None:
+			cur = item
+			for _i in range(4):
+				try:
+					cur = cur.parent
+				except Exception:
+					break
+				if cur is None:
+					break
+				if self._isDlObject(cur):
+					return "dl"
+		return self._listKind(container)
+
 	def _infoFromItem(self, item):
 		if item is None:
 			return None
@@ -2136,7 +2300,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			item = self._climbToListItem(obj)
 			if item is not None:
 				listInfo = self._infoFromItem(item)
-				if listInfo and listInfo[2]:
+				if listInfo and listInfo[2] and _lastItemOn(self._itemListKind(item)):
 					idx, total, _isLast = listInfo
 					key = self._itemKey(item)
 					if key != self._lastAnnouncedKey:
@@ -2228,7 +2392,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# ostatní "poslední položka" oznámení v doplňku.
 		lastItemMsg = None
 		doBeepMove = False
-		if isLastDest and getConf("autoAnnounce"):
+		if isLastDest and getConf("autoAnnounce") and _lastItemOn(self._listKind(container)):
 			mode = getConf("announcementMode")
 			if mode in (0, 2):
 				lastItemMsg = self._lastItemMessage(idx, total)

@@ -19,7 +19,7 @@
 <body>
 
 <h1>Ohlašování poslední položky</h1>
-<p><strong>Verze 2.0.0</strong> &mdash; Doplněk pro NVDA &mdash; Autor: Jan Balák &mdash; Licence: GPL v2</p>
+<p><strong>Verze 2.1.0</strong> &mdash; Doplněk pro NVDA &mdash; Autor: Jan Balák &mdash; Licence: GPL v2</p>
 
 <h2>Popis</h2>
 <p>Ohlašování poslední položky rozšiřuje navigaci v HTML seznamech (<code>ul</code>, <code>ol</code>) o informace, které NVDA standardně neoznamuje:</p>
@@ -34,7 +34,7 @@
 
 <h2>Instalace</h2>
 <ol>
-  <li>Stáhni soubor doplňku: <code>lastItemAnnouncer-2.0.0.nvda-addon</code></li>
+  <li>Stáhni soubor doplňku: <code>lastItemAnnouncer-2.1.0.nvda-addon</code></li>
   <li>Otevři ho v NVDA: dvakrát klikni nebo stiskni Enter v Průzkumníku.</li>
   <li>Potvrď instalaci v zobrazeném dialogu.</li>
   <li>Restartuj NVDA po výzvě.</li>
@@ -44,22 +44,32 @@
 <h2>Nastavení</h2>
 <p>Otevři: <strong>NVDA menu &rarr; Předvolby &rarr; Nastavení &rarr; Ohlašování poslední položky</strong></p>
 
+<p>Funkce doplňku &mdash; oznámení poslední položky, počítání pozice, úroveň vnoření a definiční seznamy &mdash; jsou na sobě nezávislé: každá má vlastní přepínač a dají se libovolně kombinovat (například jen definiční seznamy bez oznamování poslední položky). Nastavení vypnuté funkce jsou zašedlá a klávesa Tab je přeskakuje; jejich hodnoty zůstanou zachované a po opětovném zapnutí funkce se vrátí beze změny.</p>
+
 <h3>Obecné</h3>
 <table>
   <tr><th>Nastavení</th><th>Popis</th></tr>
-  <tr><td>Zapnout Ohlašování poslední položky</td><td>Hlavní přepínač celého doplňku.</td></tr>
-  <tr><td>Automaticky oznamovat poslední položku</td><td>Pokud je vypnuto, automatické oznámení se potlačí; klávesové zkratky stále fungují.</td></tr>
-  <tr><td>Oznamovat v aplikacích (fokusový režim)</td><td>Zapíná oznámení v aplikačních listboxech a jiných seznamech.</td></tr>
-  <tr><td>Oznamovat na webu (prohlížecí režim)</td><td>Zapíná oznámení na webových stránkách.</td></tr>
+  <tr><td>Zapnout doplněk (všechny funkce)</td><td>Přepínač celého doplňku včetně všech jeho funkcí. Je-li vypnutý, všechna ostatní nastavení jsou zašedlá. Chceš-li vypnout jen oznamování poslední položky, nastav &bdquo;Oznamovat poslední položku&ldquo; na <em>Vypnuto</em>.</td></tr>
+</table>
+
+<h3>Kde doplněk pracuje</h3>
+<table>
+  <tr><th>Nastavení</th><th>Popis</th></tr>
+  <tr><td>Na webu (prohlížecí režim, všechny funkce)</td><td>Zapíná doplněk na webových stránkách v prohlížecím režimu &mdash; všechny funkce včetně definičních seznamů.</td></tr>
+  <tr><td>V aplikacích (režim fokusu, jen oznamování poslední položky)</td><td>Oznamuje poslední položku i v aplikačních seznamech (listboxy, stromová zobrazení&hellip;). V aplikacích doplněk žádnou jinou funkci nemá; počítání pozice, úroveň vnoření a definiční seznamy platí jen pro webové stránky. Zašedne, když je oznamování poslední položky nastavené na <em>Vypnuto</em>.</td></tr>
 </table>
 
 <h3>Oznámení poslední položky</h3>
 <table>
   <tr><th>Nastavení</th><th>Popis</th></tr>
-  <tr><td>Režim oznámení</td>
-      <td><em>Pouze řeč</em> &mdash; vysloví frázi;<br>
+  <tr><td>Oznamovat poslední položku</td>
+      <td><em>Vypnuto</em> &mdash; funkce je vypnutá a zbytek skupiny je zašedlý (počítání pozice, úroveň vnoření i definiční seznamy dál fungují);<br>
+          <em>Pouze řeč</em> &mdash; vysloví frázi;<br>
           <em>Pouze pípnutí</em> &mdash; přehraje tón;<br>
-          <em>Řeč i pípnutí</em> &mdash; obojí.</td></tr>
+          <em>Řeč i pípnutí</em> &mdash; obojí.<br>
+          Formát a čas oznámení platí jen pro řeč, nastavení pípnutí jen pro pípnutí; ta, která se neuplatní, jsou zašedlá.</td></tr>
+  <tr><td>Oznamovat poslední položku v</td>
+      <td>Typy seznamů, u kterých se poslední položka oznamuje: <em>Oznamovat v nečíslovaných a ostatních seznamech (ul)</em> (sem patří i seznamy bez určeného typu, třeba v aplikacích), <em>Oznamovat v číslovaných seznamech (ol)</em>, <em>Oznamovat v definičních seznamech (dl)</em>. Výchozí jsou zaškrtnuté všechny.</td></tr>
   <tr><td>Formát oznámení</td>
       <td><em>Poslední položka</em> &mdash; řekne &bdquo;Poslední položka seznamu&ldquo;;<br>
           <em>Položka X z Y</em> &mdash; např. &bdquo;položka 5 z 5&ldquo;;<br>
@@ -73,7 +83,7 @@
   <tr><td>Kdy oznámit poslední položku</td>
       <td><em>Na začátku</em> &mdash; oznámení zazní před textem položky;<br>
           <em>Na konci</em> &mdash; po textu položky.</td></tr>
-  <tr><td>Frekvence pípnutí (Hz)</td><td>Frekvence tónu, 200&ndash;4000 Hz. Výchozí: 880 Hz.</td></tr>
+  <tr><td>Frekvence pípnutí (Hz)</td><td>Frekvence tónu, 200&ndash;4000 Hz. Výchozí: 880 Hz. Nastavení pípnutí jsou dostupná jen tehdy, když režim oznámení pípnutí obsahuje.</td></tr>
   <tr><td>Délka pípnutí (ms)</td><td>Délka tónu, 20&ndash;1000 ms. Výchozí: 80 ms.</td></tr>
   <tr><td>Testovací pípnutí</td><td>Přehraje ukázkový tón s aktuálním nastavením frekvence a délky.</td></tr>
 </table>
@@ -83,10 +93,8 @@
 <table>
   <tr><th>Nastavení</th><th>Popis</th></tr>
   <tr><td>Počítat pozici v</td>
-      <td><em>Vypnuto</em>;<br>
-          <em>Pouze neuspořádané seznamy (ul)</em>;<br>
-          <em>Pouze uspořádané seznamy (ol)</em>;<br>
-          <em>Oba typy seznamů</em>.</td></tr>
+      <td>Zaškrtávací políčka <em>Počítat v nečíslovaných seznamech (ul)</em>, <em>Počítat v číslovaných seznamech (ol)</em> a <em>Počítat v definičních seznamech (dl)</em>. Když není zaškrtnuté žádné, počítání je vypnuté a nastavení pod ním jsou zašedlá.</td></tr>
+  <tr><td>Formát počtu</td><td>Stejné volby jako formát poslední položky (bez <em>Poslední položka</em>); <em>Vlastní</em> použije vlastní frázi.</td></tr>
   <tr><td>Kdy oznámit počet</td><td>Před nebo za textem položky.</td></tr>
 </table>
 
@@ -106,8 +114,8 @@
 <p>HTML definiční seznamy (páry termín/definice, <code>dt</code>/<code>dd</code>) mají vlastní podporu, oddělenou od nastavení pro běžné <code>ul</code>/<code>ol</code> výše.</p>
 <table>
   <tr><th>Nastavení</th><th>Popis</th></tr>
-  <tr><td>Popisky termínu/definice a navigace vnímající páry (klávesy I, L)</td>
-      <td>Je-li zaškrtnuto (výchozí), každý termín (<code>dt</code>) a definice (<code>dd</code>) se ohlásí s popiskem &bdquo;Termín:&ldquo;/&bdquo;definice&ldquo; a klávesy I/Shift+I a L/Shift+L vnímají páry termín/definice místo toho, aby seznam braly jako jeden plochý sled. Je-li nezaškrtnuto, definiční seznamy se ohlašují jako běžný seznam, bez dodatečných popisků, a I/L procházejí řádek po řádku jako obvykle.</td></tr>
+  <tr><td>Podpora definičních seznamů (popisky termín/definice, klávesy I a L po párech)</td>
+      <td>Přepínač této funkce; je-li vypnutý, zbytek skupiny je zašedlý. Nezávisí na oznamování poslední položky. Je-li zaškrtnuto (výchozí), každý termín (<code>dt</code>) a definice (<code>dd</code>) se ohlásí s popiskem &bdquo;Termín:&ldquo;/&bdquo;definice&ldquo; a klávesy I/Shift+I a L/Shift+L vnímají páry termín/definice místo toho, aby seznam braly jako jeden plochý sled. Je-li nezaškrtnuto, definiční seznamy se ohlašují jako běžný seznam, bez dodatečných popisků, a I/L procházejí řádek po řádku jako obvykle.</td></tr>
   <tr><td>Číst celé páry termín/definice najednou na I/Shift+I</td>
       <td>Je-li nezaškrtnuto (výchozí), I/Shift+I přechází na další/předchozí termín nebo definici jednotlivě &mdash; např. první stisk ohlásí &bdquo;Termín: X&ldquo;, další stisk &bdquo;definice: Y&ldquo; &mdash; a vstup do definičního seznamu klávesou L/Shift+L stejně tak ohlásí jen první/poslední termín. Je-li zaškrtnuto, I/Shift+I přechází vždy o celý pár, termín i jeho definici ohlásí dohromady, a L/Shift+L ohlásí celý první/poslední pár. V obou případech se pípnutí/oznámení poslední položky ozve při dosažení posledního termínu stejně. Přepínatelné i rychlým příkazem &bdquo;Přepnout čtení celých párů na I/Shift+I&ldquo; níže.</td></tr>
   <tr><td>Oznámení pro termín (<code>dt</code>) / Oznámení pro definici (<code>dd</code>)</td>
@@ -167,6 +175,14 @@ se nic v průběhu session neakumuluje ani nemění &mdash; parametry pípnutí
 (<strong>NVDA menu &rarr; Ukončit NVDA &rarr; Restartovat</strong>).</p>
 
 <h2>Přehled změn</h2>
+
+<h3>Verze 2.1.0</h3>
+<ul>
+  <li>Funkce doplňku jsou nově na sobě nezávislé: oznamování poslední položky jde vypnout a přitom dál používat definiční seznamy, počítání pozice nebo úroveň vnoření.</li>
+  <li>Nové nastavení &bdquo;Oznamovat poslední položku v&ldquo;: oznámení poslední položky jde omezit na zvolené typy seznamů (ul, ol, dl).</li>
+  <li>Nastavení vypnuté funkce jsou v panelu nastavení zašedlá.</li>
+  <li>Stávající nastavení zůstává zachované; ve výchozím stavu se doplněk chová přesně jako dřív.</li>
+</ul>
 
 <h3>Verze 2.0.0</h3>
 <ul>

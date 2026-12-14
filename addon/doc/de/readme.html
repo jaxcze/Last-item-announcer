@@ -19,7 +19,7 @@
 <body>
 
 <h1>Ansage des letzten Elements</h1>
-<p><strong>Version 2.0.0</strong> &mdash; NVDA-Erweiterung &mdash; Autor: Jan Balák &mdash; Lizenz: GPL v2</p>
+<p><strong>Version 2.1.0</strong> &mdash; NVDA-Erweiterung &mdash; Autor: Jan Balák &mdash; Lizenz: GPL v2</p>
 
 <h2>Beschreibung</h2>
 <p>Die Ansage des letzten Elements verbessert die Navigation in HTML-Listen (<code>ul</code>, <code>ol</code>) um Informationen, die NVDA standardmäßig nicht ansagt:</p>
@@ -34,7 +34,7 @@
 
 <h2>Installation</h2>
 <ol>
-  <li>Lade die Erweiterungsdatei herunter: <code>lastItemAnnouncer-2.0.0.nvda-addon</code></li>
+  <li>Lade die Erweiterungsdatei herunter: <code>lastItemAnnouncer-2.1.0.nvda-addon</code></li>
   <li>Öffne sie mit NVDA: Doppelklick oder Eingabe im Windows-Explorer.</li>
   <li>Bestätige die Installation im angezeigten Dialogfeld.</li>
   <li>Starte NVDA neu, wenn du dazu aufgefordert wirst.</li>
@@ -43,20 +43,28 @@
 <h2>Einstellungen</h2>
 <p>Öffne: <strong>NVDA-Menü &rarr; Einstellungen &rarr; Einstellungen &rarr; Ansage des letzten Elements</strong></p>
 
+<p>Die Funktionen der Erweiterung &mdash; Ansage des letzten Elements, Positionszählung, Verschachtelungstiefe und Definitionslisten &mdash; sind voneinander unabhängig: Jede hat einen eigenen Schalter, und sie lassen sich beliebig kombinieren (zum Beispiel nur Definitionslisten ohne Ansage des letzten Elements). Einstellungen einer ausgeschalteten Funktion sind ausgegraut und werden von der Tab-Taste übersprungen; ihre Werte bleiben erhalten und kommen beim erneuten Einschalten unverändert zurück.</p>
+
 <h3>Allgemein</h3>
 <table>
   <tr><th>Einstellung</th><th>Beschreibung</th></tr>
-  <tr><td>Ansage des letzten Elements aktivieren</td><td>Haupt-Ein/Aus-Schalter der gesamten Erweiterung.</td></tr>
-  <tr><td>Letztes Element automatisch ansagen</td><td>Wenn deaktiviert, werden automatische Ansagen unterdrückt; Tastenkürzel funktionieren weiterhin.</td></tr>
-  <tr><td>In Anwendungen ansagen (Fokusmodus)</td><td>Aktiviert Ansagen in Anwendungslistenfeldern.</td></tr>
-  <tr><td>Im Web ansagen (Lesemodus)</td><td>Aktiviert Ansagen auf Webseiten im Lesemodus.</td></tr>
+  <tr><td>Erweiterung aktivieren (alle Funktionen)</td><td>Schalter für die gesamte Erweiterung mit allen Funktionen. Ist er aus, sind alle anderen Einstellungen ausgegraut. Um nur die Ansage des letzten Elements auszuschalten, &bdquo;Letztes Element ansagen&ldquo; auf <em>Aus</em> stellen.</td></tr>
+</table>
+
+<h3>Wo die Erweiterung arbeitet</h3>
+<table>
+  <tr><th>Einstellung</th><th>Beschreibung</th></tr>
+  <tr><td>Im Web (Lesemodus, alle Funktionen)</td><td>Aktiviert die Erweiterung auf Webseiten im Lesemodus &mdash; alle Funktionen einschließlich Definitionslisten.</td></tr>
+  <tr><td>In Anwendungen (Fokusmodus, nur Ansage des letzten Elements)</td><td>Sagt das letzte Element auch in Anwendungslisten an. In Anwendungen hat die Erweiterung keine andere Funktion; Positionszählung, Verschachtelungstiefe und Definitionslisten gelten nur für Webseiten. Ausgegraut, wenn die Ansage des letzten Elements auf <em>Aus</em> steht.</td></tr>
 </table>
 
 <h3>Ansage des letzten Elements</h3>
 <table>
   <tr><th>Einstellung</th><th>Beschreibung</th></tr>
-  <tr><td>Ansagemodus</td>
-      <td><em>Nur Sprache</em>;<br><em>Nur Signalton</em>;<br><em>Sprache und Signalton</em>.</td></tr>
+  <tr><td>Letztes Element ansagen</td>
+      <td><em>Aus</em> &mdash; die Funktion ist ausgeschaltet und der Rest der Gruppe ist ausgegraut (Positionszählung, Verschachtelungstiefe und Definitionslisten funktionieren weiter);<br><em>Nur Sprache</em>;<br><em>Nur Signalton</em>;<br><em>Sprache und Signalton</em>.<br>Format und Zeitpunkt gelten nur für die Sprache, die Signalton-Einstellungen nur für den Signalton; nicht zutreffende Einstellungen sind ausgegraut.</td></tr>
+  <tr><td>Letztes Element ansagen in</td>
+      <td>Listentypen, bei denen das letzte Element angesagt wird: <em>In ungeordneten und sonstigen Listen ansagen (ul)</em> (dazu zählen auch Listen ohne bestimmten Typ, etwa in Anwendungen), <em>In geordneten Listen ansagen (ol)</em>, <em>In Definitionslisten ansagen (dl)</em>. Standardmäßig sind alle aktiviert.</td></tr>
   <tr><td>Ansageformat</td>
       <td><em>Letztes Element</em>;<br>
           <em>Element X von Y</em> &mdash; z.&nbsp;B. &bdquo;Element 5 von 5&ldquo;;<br>
@@ -67,7 +75,7 @@
       <td>Platzhalter: <code>%a</code> oder <code>{index}</code> = aktuelle Nummer; <code>%s</code> oder <code>{total}</code> = Gesamtanzahl.</td></tr>
   <tr><td>Wann ansagen</td>
       <td><em>Am Anfang</em> &mdash; vor dem Elementtext;<br><em>Am Ende</em> &mdash; danach.</td></tr>
-  <tr><td>Signaltonfrequenz (Hz)</td><td>200&ndash;4000 Hz, Standard: 880 Hz.</td></tr>
+  <tr><td>Signaltonfrequenz (Hz)</td><td>200&ndash;4000 Hz, Standard: 880 Hz. Die Signalton-Einstellungen sind nur verfügbar, wenn der Ansagemodus einen Signalton enthält.</td></tr>
   <tr><td>Signaltondauer (ms)</td><td>20&ndash;1000 ms, Standard: 80 ms.</td></tr>
   <tr><td>Signalton testen</td><td>Spielt einen Probeton mit den aktuellen Einstellungen ab.</td></tr>
 </table>
@@ -76,7 +84,7 @@
 <table>
   <tr><th>Einstellung</th><th>Beschreibung</th></tr>
   <tr><td>Position zählen in</td>
-      <td><em>Aus</em>; <em>Nur ungeordnete Listen (ul)</em>; <em>Nur geordnete Listen (ol)</em>; <em>Beide Listentypen</em>.</td></tr>
+      <td>Kontrollkästchen <em>In ungeordneten Listen zählen (ul)</em>, <em>In geordneten Listen zählen (ol)</em> und <em>In Definitionslisten zählen (dl)</em>. Ist keines aktiviert, ist die Zählung aus und die Einstellungen darunter sind ausgegraut.</td></tr>
   <tr><td>Wann die Zählung ansagen</td><td>Vor oder nach dem Elementtext.</td></tr>
 </table>
 
@@ -93,8 +101,8 @@
 <p>HTML-Definitionslisten (Begriff/Definition-Paare, <code>dt</code>/<code>dd</code>) haben eine eigene Unterstützung, getrennt von den obigen Einstellungen für einfache <code>ul</code>/<code>ol</code>.</p>
 <table>
   <tr><th>Einstellung</th><th>Beschreibung</th></tr>
-  <tr><td>Begriffs-/Definitionskennzeichnungen und paarbewusste Navigation (Tasten I, L)</td>
-      <td>Ist aktiviert (Standard), wird jeder Begriff (<code>dt</code>) und jede Definition (<code>dd</code>) mit einer &bdquo;Begriff:&ldquo;/&bdquo;Definition&ldquo;-Kennzeichnung angesagt, und I/Shift+I sowie L/Shift+L erkennen Begriff/Definition-Paare, statt die Liste als flache Abfolge zu behandeln. Ist deaktiviert, werden Definitionslisten wie jede andere Liste angesagt, ohne zusätzliche Kennzeichnungen, und I/L navigieren wie gewohnt zeilenweise.</td></tr>
+  <tr><td>Unterstützung für Definitionslisten (Beschriftungen Begriff/Definition, Tasten I und L paarweise)</td>
+      <td>Schalter für diese Funktion; ist er aus, ist der Rest der Gruppe ausgegraut. Hängt nicht von der Ansage des letzten Elements ab. Ist aktiviert (Standard), wird jeder Begriff (<code>dt</code>) und jede Definition (<code>dd</code>) mit einer &bdquo;Begriff:&ldquo;/&bdquo;Definition&ldquo;-Kennzeichnung angesagt, und I/Shift+I sowie L/Shift+L erkennen Begriff/Definition-Paare, statt die Liste als flache Abfolge zu behandeln. Ist deaktiviert, werden Definitionslisten wie jede andere Liste angesagt, ohne zusätzliche Kennzeichnungen, und I/L navigieren wie gewohnt zeilenweise.</td></tr>
   <tr><td>Ganze Begriff/Definition-Paare zusammen auf I/Shift+I lesen</td>
       <td>Ist deaktiviert (Standard), springen I/Shift+I einzeln zum nächsten/vorherigen Begriff oder zur Definition. Ist aktiviert, springen I/Shift+I jeweils ein ganzes Paar weiter. Auch umschaltbar über den Schnellbefehl &bdquo;Ganze Paare bei I/Shift+I umschalten&ldquo; unten.</td></tr>
   <tr><td>Ansage für Begriff (<code>dt</code>) / Ansage für Definition (<code>dd</code>)</td>
@@ -134,6 +142,14 @@
 </div>
 
 <h2>Versionshistorie</h2>
+<h3>Version 2.1.0</h3>
+<ul>
+  <li>Die Funktionen der Erweiterung sind jetzt voneinander unabhängig: Die Ansage des letzten Elements lässt sich ausschalten, während Definitionslisten, Positionszählung oder Verschachtelungstiefe weiter genutzt werden.</li>
+  <li>Neue Einstellung &bdquo;Letztes Element ansagen in&ldquo;: Die Ansage des letzten Elements lässt sich auf gewählte Listentypen (ul, ol, dl) beschränken.</li>
+  <li>Einstellungen einer ausgeschalteten Funktion sind im Einstellungsfeld ausgegraut.</li>
+  <li>Bestehende Einstellungen bleiben erhalten; standardmäßig verhält sich die Erweiterung genau wie bisher.</li>
+</ul>
+
 <h3>Version 2.0.0</h3>
 <ul>
   <li>Volle Unterstützung für Definitionslisten (<code>dl</code>/<code>dt</code>/<code>dd</code>) hinzugefügt: eigene paarbewusste Navigation mit I/Shift+I und L/Shift+L, gesprochene Begriffs-/Definitionskennzeichnungen, korrekte Paaranzahl, und eine neue Einstellung/Schnellbefehl zum einzelnen oder gemeinsamen Lesen der Paare.</li>

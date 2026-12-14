@@ -27,13 +27,14 @@ addon_info = AddonInfo(
 		"correction. Works in browse mode (web) and in applications.",
 	),
 	# version
-	addon_version="2.0.0",
+	addon_version="2.1.0",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
 	addon_changelog=_(
-		"Full support for definition lists (dl/dt/dd): dedicated I/Shift+I and L/Shift+L pair-aware "
-		"navigation, spoken term/definition labels, and correct pair counts, alongside the existing "
-		"last-item alert, position counting, and nesting-level announcements for ul/ol. "
+		"The add-on's features are now independent of each other: the last-item announcement can be "
+		"turned off while keeping definition-list support, position counting or nesting level, and it "
+		"can be limited to chosen list types (ul, ol, dl). Settings of a feature that is turned off "
+		"are greyed out. Existing settings are kept unchanged. "
 		"See CHANGES.md in the repository for the full list of changes.",
 	),
 	# Author(s)

@@ -19,7 +19,7 @@
 <body>
 
 <h1>Ohlasovanie poslednej položky</h1>
-<p><strong>Verzia 2.0.0</strong> &mdash; Doplnok pre NVDA &mdash; Autor: Jan Balák &mdash; Licencia: GPL v2</p>
+<p><strong>Verzia 2.1.0</strong> &mdash; Doplnok pre NVDA &mdash; Autor: Jan Balák &mdash; Licencia: GPL v2</p>
 
 <h2>Popis</h2>
 <p>Ohlasovanie poslednej položky rozširuje navigáciu v HTML zoznamoch (<code>ul</code>, <code>ol</code>) o informácie, ktoré NVDA štandardne neoznamuje:</p>
@@ -34,7 +34,7 @@
 
 <h2>Inštalácia</h2>
 <ol>
-  <li>Stiahni súbor doplnku: <code>lastItemAnnouncer-2.0.0.nvda-addon</code></li>
+  <li>Stiahni súbor doplnku: <code>lastItemAnnouncer-2.1.0.nvda-addon</code></li>
   <li>Otvor ho v NVDA: dvakrát klikni alebo stlač Enter v Prieskumníkovi.</li>
   <li>Potvrď inštaláciu v zobrazenom dialógu.</li>
   <li>Reštartuj NVDA po výzve.</li>
@@ -43,27 +43,35 @@
 <h2>Nastavenia</h2>
 <p>Otvor: <strong>NVDA menu &rarr; Predvoľby &rarr; Nastavenia &rarr; Ohlasovanie poslednej položky</strong></p>
 
+<p>Funkcie doplnku &mdash; oznámenie poslednej položky, počítanie pozície, úroveň vnorenia a definičné zoznamy &mdash; sú na sebe nezávislé: každá má vlastný prepínač a dajú sa ľubovoľne kombinovať (napríklad iba definičné zoznamy bez oznamovania poslednej položky). Nastavenia vypnutej funkcie sú zašednuté a kláves Tab ich preskakuje; ich hodnoty zostanú zachované a po opätovnom zapnutí funkcie sa vrátia bez zmeny.</p>
+
 <h3>Všeobecné</h3>
 <table>
   <tr><th>Nastavenie</th><th>Popis</th></tr>
-  <tr><td>Zapnúť Ohlasovanie poslednej položky</td><td>Hlavný prepínač celého doplnku.</td></tr>
-  <tr><td>Automaticky oznamovať poslednú položku</td><td>Ak je vypnuté, automatické oznámenia sa potlačia; klávesové skratky stále fungujú.</td></tr>
-  <tr><td>Oznamovať v aplikáciách (fokusový režim)</td><td>Zapína oznámenia v aplikačných listboxoch.</td></tr>
-  <tr><td>Oznamovať na webe (prehliadací režim)</td><td>Zapína oznámenia na webových stránkach.</td></tr>
+  <tr><td>Zapnúť doplnok (všetky funkcie)</td><td>Prepínač celého doplnku vrátane všetkých jeho funkcií. Ak je vypnutý, všetky ostatné nastavenia sú zašednuté. Ak chceš vypnúť iba oznamovanie poslednej položky, nastav &bdquo;Oznamovať poslednú položku&ldquo; na <em>Vypnuté</em>.</td></tr>
+</table>
+
+<h3>Kde doplnok pracuje</h3>
+<table>
+  <tr><th>Nastavenie</th><th>Popis</th></tr>
+  <tr><td>Na webe (prehliadací režim, všetky funkcie)</td><td>Zapína doplnok na webových stránkach v prehliadacom režime &mdash; všetky funkcie vrátane definičných zoznamov.</td></tr>
+  <tr><td>V aplikáciách (fokusový režim, iba oznamovanie poslednej položky)</td><td>Oznamuje poslednú položku aj v aplikačných zoznamoch. V aplikáciách doplnok žiadnu inú funkciu nemá; počítanie pozície, úroveň vnorenia a definičné zoznamy platia iba pre webové stránky. Zašedne, keď je oznamovanie poslednej položky nastavené na <em>Vypnuté</em>.</td></tr>
 </table>
 
 <h3>Oznámenie poslednej položky</h3>
 <table>
   <tr><th>Nastavenie</th><th>Popis</th></tr>
-  <tr><td>Režim oznámenia</td>
-      <td><em>Iba reč</em>; <em>Iba pípnutie</em>; <em>Reč aj pípnutie</em>.</td></tr>
+  <tr><td>Oznamovať poslednú položku</td>
+      <td><em>Vypnuté</em> &mdash; funkcia je vypnutá a zvyšok skupiny je zašednutý (počítanie pozície, úroveň vnorenia aj definičné zoznamy ďalej fungujú); <em>Iba reč</em>; <em>Iba pípnutie</em>; <em>Reč aj pípnutie</em>. Formát a čas oznámenia platia iba pre reč, nastavenia pípnutia iba pre pípnutie; tie, ktoré sa neuplatnia, sú zašednuté.</td></tr>
+  <tr><td>Oznamovať poslednú položku v</td>
+      <td>Typy zoznamov, pri ktorých sa posledná položka oznamuje: <em>Oznamovať v nečíslovaných a ostatných zoznamoch (ul)</em> (sem patria aj zoznamy bez určeného typu, napríklad v aplikáciách), <em>Oznamovať v číslovaných zoznamoch (ol)</em>, <em>Oznamovať v definičných zoznamoch (dl)</em>. Predvolene sú zaškrtnuté všetky.</td></tr>
   <tr><td>Formát oznámenia</td>
       <td><em>Posledná položka</em>; <em>Položka X z Y</em>; <em>X/Y</em>; <em>X. z Y</em>; <em>Vlastný</em>.</td></tr>
   <tr><td>Vlastná fráza</td>
       <td>Zástupné premenné: <code>%a</code> alebo <code>{index}</code> = číslo položky; <code>%s</code> alebo <code>{total}</code> = celkový počet.</td></tr>
   <tr><td>Kedy oznámiť poslednú položku</td>
       <td><em>Na začiatku</em> &mdash; pred textom položky; <em>Na konci</em> &mdash; za textom.</td></tr>
-  <tr><td>Frekvencia pípnutia (Hz)</td><td>200&ndash;4000 Hz, predvolená: 880 Hz.</td></tr>
+  <tr><td>Frekvencia pípnutia (Hz)</td><td>200&ndash;4000 Hz, predvolená: 880 Hz. Nastavenia pípnutia sú dostupné iba vtedy, keď režim oznámenia pípnutie obsahuje.</td></tr>
   <tr><td>Dĺžka pípnutia (ms)</td><td>20&ndash;1000 ms, predvolená: 80 ms.</td></tr>
   <tr><td>Testovacie pípnutie</td><td>Prehrá ukážkový tón s aktuálnym nastavením.</td></tr>
 </table>
@@ -72,7 +80,7 @@
 <table>
   <tr><th>Nastavenie</th><th>Popis</th></tr>
   <tr><td>Počítať pozíciu v</td>
-      <td><em>Vypnuté</em>; <em>Iba neusporiadané zoznamy (ul)</em>; <em>Iba usporiadané zoznamy (ol)</em>; <em>Oba typy zoznamov</em>.</td></tr>
+      <td>Zaškrtávacie políčka <em>Počítať v nečíslovaných zoznamoch (ul)</em>, <em>Počítať v číslovaných zoznamoch (ol)</em> a <em>Počítať v definičných zoznamoch (dl)</em>. Keď nie je zaškrtnuté žiadne, počítanie je vypnuté a nastavenia pod ním sú zašednuté.</td></tr>
   <tr><td>Kedy oznámiť počet</td><td>Pred alebo za textom položky.</td></tr>
 </table>
 
@@ -89,8 +97,8 @@
 <p>HTML definičné zoznamy (páry termín/definícia, <code>dt</code>/<code>dd</code>) majú vlastnú podporu, oddelenú od nastavení pre bežné <code>ul</code>/<code>ol</code> vyššie.</p>
 <table>
   <tr><th>Nastavenie</th><th>Popis</th></tr>
-  <tr><td>Popisky termínu/definície a navigácia vnímajúca páry (klávesy I, L)</td>
-      <td>Ak je zaškrtnuté (predvolené), každý termín (<code>dt</code>) a definícia (<code>dd</code>) sa ohlási s popiskom &bdquo;Termín:&ldquo;/&bdquo;definícia&ldquo; a klávesy I/Shift+I a L/Shift+L vnímajú páry termín/definícia namiesto plochého zoznamu. Ak nie je zaškrtnuté, definičné zoznamy sa ohlasujú ako bežný zoznam, bez popiskov, a I/L prechádzajú riadok po riadku.</td></tr>
+  <tr><td>Podpora definičných zoznamov (popisky termín/definícia, klávesy I a L po pároch)</td>
+      <td>Prepínač tejto funkcie; ak je vypnutý, zvyšok skupiny je zašednutý. Nezávisí od oznamovania poslednej položky. Ak je zaškrtnuté (predvolené), každý termín (<code>dt</code>) a definícia (<code>dd</code>) sa ohlási s popiskom &bdquo;Termín:&ldquo;/&bdquo;definícia&ldquo; a klávesy I/Shift+I a L/Shift+L vnímajú páry termín/definícia namiesto plochého zoznamu. Ak nie je zaškrtnuté, definičné zoznamy sa ohlasujú ako bežný zoznam, bez popiskov, a I/L prechádzajú riadok po riadku.</td></tr>
   <tr><td>Čítať celé páry termín/definícia naraz na I/Shift+I</td>
       <td>Ak nie je zaškrtnuté (predvolené), I/Shift+I prechádza na ďalší/predchádzajúci termín alebo definíciu jednotlivo. Ak je zaškrtnuté, I/Shift+I prechádza vždy o celý pár. Prepínateľné aj rýchlym príkazom &bdquo;Prepnúť čítanie celých párov na I/Shift+I&ldquo; nižšie.</td></tr>
   <tr><td>Oznámenie pre termín (<code>dt</code>) / Oznámenie pre definíciu (<code>dd</code>)</td>
@@ -130,6 +138,14 @@
 </div>
 
 <h2>Prehľad zmien</h2>
+<h3>Verzia 2.1.0</h3>
+<ul>
+  <li>Funkcie doplnku sú nové na sebe nezávislé: oznamovanie poslednej položky sa dá vypnúť a pritom ďalej používať definičné zoznamy, počítanie pozície alebo úroveň vnorenia.</li>
+  <li>Nové nastavenie &bdquo;Oznamovať poslednú položku v&ldquo;: oznámenie poslednej položky sa dá obmedziť na zvolené typy zoznamov (ul, ol, dl).</li>
+  <li>Nastavenia vypnutej funkcie sú v paneli nastavení zašednuté.</li>
+  <li>Doterajšie nastavenia zostávajú zachované; predvolene sa doplnok správa presne ako predtým.</li>
+</ul>
+
 <h3>Verzia 2.0.0</h3>
 <ul>
   <li>Pridaná plná podpora definičných zoznamov (<code>dl</code>/<code>dt</code>/<code>dd</code>): vlastná navigácia párov klávesami I/Shift+I a L/Shift+L, vyslovené popisky termínu/definície, správny počet párov, a nové nastavenie/rýchly príkaz na čítanie párov jednotlivo alebo naraz.</li>

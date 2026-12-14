@@ -1,6 +1,6 @@
 # Last Item Announcer – NVDA Add-on
 
-**Version:** 2.0.0 &nbsp;|&nbsp; **NVDA:** 2022.1.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
+**Version:** 2.1.0 &nbsp;|&nbsp; **NVDA:** 2022.1.0 – 2026.1.1 &nbsp;|&nbsp; **License:** GPL v2
 
 An NVDA add-on that enhances navigation in HTML lists — `ul`, `ol`, and definition/description lists (`dl`) — by announcing information NVDA does not provide by default.
 
@@ -15,6 +15,8 @@ Available in the **NVDA Add-on Store** (Available add-ons → search *Last Item 
 | Nesting level | Announces the depth of nested lists when the level changes |
 | Jump shortcuts | Keyboard commands to jump to the first or last item of the current list |
 | Definition lists (a.k.a. description lists) | Dedicated I/Shift+I and L/Shift+L pair-aware navigation for `dl`/`dt`/`dd`, with spoken term/definition labels and correct pair counts |
+
+Each feature has its own on/off switch and works independently of the others — e.g. definition-list support without the last item alert, or the last item alert only for chosen list types (ul/ol/dl). Settings of a feature that is turned off are greyed out.
 
 Works in **browse mode** (web pages in Firefox, Chrome, Edge…) and **focus mode** (application list controls).
 
@@ -45,7 +47,7 @@ Updates are then offered automatically by NVDA.
 
 **Manual install** (any supported NVDA version):
 
-1. Download `lastItemAnnouncer-2.0.0.nvda-addon` from the [Releases](../../releases) page.
+1. Download `lastItemAnnouncer-2.1.0.nvda-addon` from the [Releases](../../releases) page.
 2. Open it with NVDA (double-click or Enter in Windows Explorer).
 3. Confirm installation and restart NVDA.
 

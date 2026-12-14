@@ -19,7 +19,7 @@
 <body>
 
 <h1>Last Item Announcer</h1>
-<p><strong>Version 2.0.0</strong> &mdash; NVDA Add-on &mdash; Author: Jan Balák &mdash; License: GPL v2</p>
+<p><strong>Version 2.1.0</strong> &mdash; NVDA Add-on &mdash; Author: Jan Balák &mdash; License: GPL v2</p>
 
 <h2>Description</h2>
 <p>Last Item Announcer enhances navigation in HTML lists (<code>ul</code>, <code>ol</code>) by providing information NVDA does not announce by default:</p>
@@ -34,7 +34,7 @@
 
 <h2>Installation</h2>
 <ol>
-  <li>Download the add-on file: <code>lastItemAnnouncer-2.0.0.nvda-addon</code></li>
+  <li>Download the add-on file: <code>lastItemAnnouncer-2.1.0.nvda-addon</code></li>
   <li>Open it with NVDA: double-click or press Enter on it in Windows Explorer.</li>
   <li>Confirm installation in the dialog that appears.</li>
   <li>Restart NVDA when prompted.</li>
@@ -44,22 +44,32 @@
 <h2>Settings</h2>
 <p>Open: <strong>NVDA menu &rarr; Preferences &rarr; Settings &rarr; Last Item Announcer</strong></p>
 
+<p>The add-on's features &mdash; last item announcement, item position counting, nesting level and definition lists &mdash; are independent of each other: each has its own on/off switch, and you can use any combination (for example only definition lists, without the last item announcement). Settings of a feature that is turned off are greyed out and skipped by the Tab key; they keep their values and come back unchanged when you turn the feature on again.</p>
+
 <h3>General</h3>
 <table>
   <tr><th>Setting</th><th>Description</th></tr>
-  <tr><td>Enable Last Item Announcer</td><td>Master on/off switch for the entire add-on.</td></tr>
-  <tr><td>Automatically announce the last item</td><td>When unchecked, automatic announcements are suppressed; keyboard shortcuts still work.</td></tr>
-  <tr><td>Announce in applications (focus mode)</td><td>Enables announcement in application list controls (listboxes, tree views&hellip;).</td></tr>
-  <tr><td>Announce on the web (browse mode)</td><td>Enables announcement on web pages in browse mode.</td></tr>
+  <tr><td>Enable the add-on (all features)</td><td>On/off switch for the entire add-on, all its features included. When unchecked, all other settings are greyed out. To turn off only the last item announcement, set &ldquo;Announce the last item&rdquo; to <em>Off</em> instead.</td></tr>
+</table>
+
+<h3>Where the add-on works</h3>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td>On the web (browse mode, all features)</td><td>Enables the add-on on web pages in browse mode &mdash; all features, including definition lists.</td></tr>
+  <tr><td>In applications (focus mode, last item announcement only)</td><td>Announces the last item also in application list controls (listboxes, tree views&hellip;). The last item announcement is the only feature the add-on has in applications; position counting, nesting level and definition lists apply to web pages only. Greyed out when the last item announcement is set to <em>Off</em>.</td></tr>
 </table>
 
 <h3>Last item announcement</h3>
 <table>
   <tr><th>Setting</th><th>Description</th></tr>
-  <tr><td>Announcement mode</td>
-      <td><em>Speech only</em> &mdash; speaks a phrase;<br>
+  <tr><td>Announce the last item</td>
+      <td><em>Off</em> &mdash; this feature is turned off and the rest of the group is greyed out (item position counting, nesting level and definition lists keep working);<br>
+          <em>Speech only</em> &mdash; speaks a phrase;<br>
           <em>Beep only</em> &mdash; plays a tone;<br>
-          <em>Speech and beep</em> &mdash; both.</td></tr>
+          <em>Speech and beep</em> &mdash; both.<br>
+          The format and timing settings apply only to speech, the beep settings only to the beep; the ones that don't apply are greyed out.</td></tr>
+  <tr><td>Announce the last item in</td>
+      <td>List types the last item is announced in: <em>Announce in unordered and other lists (ul)</em> (also covers lists without a specific type, such as lists in applications), <em>Announce in ordered lists (ol)</em>, <em>Announce in definition lists (dl)</em>. All are checked by default.</td></tr>
   <tr><td>Announcement format</td>
       <td>How the last item is announced:<br>
           <em>Last item</em> &mdash; says &ldquo;Last list item&rdquo;;<br>
@@ -74,7 +84,7 @@
   <tr><td>When to announce the last item</td>
       <td><em>At the start</em> &mdash; announcement spoken before the item text;<br>
           <em>At the end</em> &mdash; after the item text.</td></tr>
-  <tr><td>Beep frequency (Hz)</td><td>Frequency of the beep tone, 200&ndash;4000 Hz. Default: 880 Hz.</td></tr>
+  <tr><td>Beep frequency (Hz)</td><td>Frequency of the beep tone, 200&ndash;4000 Hz. Default: 880 Hz. The beep settings are available only when the announcement mode includes a beep.</td></tr>
   <tr><td>Beep duration (ms)</td><td>Duration of the beep, 20&ndash;1000 ms. Default: 80 ms.</td></tr>
   <tr><td>Test beep</td><td>Plays a sample beep with the current frequency and duration settings.</td></tr>
 </table>
@@ -84,10 +94,8 @@
 <table>
   <tr><th>Setting</th><th>Description</th></tr>
   <tr><td>Count item position in</td>
-      <td><em>Off</em>;<br>
-          <em>Only unordered lists (ul)</em>;<br>
-          <em>Only ordered lists (ol)</em>;<br>
-          <em>Both list types</em>.</td></tr>
+      <td>Checkboxes <em>Count in unordered lists (ul)</em>, <em>Count in ordered lists (ol)</em> and <em>Count in definition lists (dl)</em>. With none checked, counting is off and the settings below are greyed out.</td></tr>
+  <tr><td>Count format</td><td>Same choices as the last item format (without <em>Last item</em>); <em>Custom</em> uses the custom phrase.</td></tr>
   <tr><td>When to announce the count</td><td>Before or after the item text.</td></tr>
 </table>
 
@@ -107,8 +115,8 @@
 <p>HTML definition lists (term/definition pairs, <code>dt</code>/<code>dd</code>) get dedicated support, separate from the plain <code>ul</code>/<code>ol</code> settings above.</p>
 <table>
   <tr><th>Setting</th><th>Description</th></tr>
-  <tr><td>Term/definition labels and pair-aware navigation (I, L keys)</td>
-      <td>When checked (default), each term (<code>dt</code>) and definition (<code>dd</code>) is announced with a &ldquo;Term:&rdquo;/&ldquo;definition&rdquo; label, and I/Shift+I and L/Shift+L become aware of term/definition pairs instead of treating the list as one flat sequence. When unchecked, definition lists are announced like any other list, with no extra labels, and I/L navigate line by line as usual.</td></tr>
+  <tr><td>Definition list support (term/definition labels, I and L keys by pairs)</td>
+      <td>On/off switch for this feature; when unchecked, the rest of this group is greyed out. It does not depend on the last item announcement. When checked (default), each term (<code>dt</code>) and definition (<code>dd</code>) is announced with a &ldquo;Term:&rdquo;/&ldquo;definition&rdquo; label, and I/Shift+I and L/Shift+L become aware of term/definition pairs instead of treating the list as one flat sequence. When unchecked, definition lists are announced like any other list, with no extra labels, and I/L navigate line by line as usual.</td></tr>
   <tr><td>Read whole term/definition pairs together on I/Shift+I</td>
       <td>When unchecked (default), I/Shift+I move to the next/previous term or definition individually &mdash; e.g. first press announces &ldquo;Term: X&rdquo;, the next press &ldquo;definition: Y&rdquo; &mdash; and entering a definition list with L/Shift+L likewise announces only the first/last term. When checked, I/Shift+I move a whole pair at a time, announcing the term and its definition together, and L/Shift+L announces the whole first/last pair. Either way, the last-item beep/announcement still fires on reaching the last term. Also toggleable with the &ldquo;Toggle whole-pair reading on I/Shift+I&rdquo; quick-access command below.</td></tr>
   <tr><td>Announcement for term (<code>dt</code>) / Announcement for definition (<code>dd</code>)</td>
@@ -168,6 +176,14 @@ or changes over the course of a session &mdash; the beep parameters
 (<strong>NVDA menu &rarr; Exit NVDA &rarr; Restart</strong>) resolves it.</p>
 
 <h2>Changelog</h2>
+
+<h3>Version 2.1.0</h3>
+<ul>
+  <li>The add-on's features are now independent of each other: you can turn off the last item announcement and keep definition lists, item position counting or nesting level.</li>
+  <li>New setting &ldquo;Announce the last item in&rdquo;: limit the last item announcement to chosen list types (ul, ol, dl).</li>
+  <li>Settings of a feature that is turned off are greyed out in the settings panel.</li>
+  <li>Existing settings are kept; by default the add-on behaves exactly as before.</li>
+</ul>
 
 <h3>Version 2.0.0</h3>
 <ul>
